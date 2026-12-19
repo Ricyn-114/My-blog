@@ -1,13 +1,18 @@
 /* 两端透出原底色，接上页头与作品区，沿用页面已有的纸纹。 */
-[data-variant="a"] #home {
+[data-variant="a"] #home::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
   background: linear-gradient(
     transparent, #f9f7f1 17%, #f8f6ef 58%, #faf7ef 82%, transparent
   );
 }
 
-[data-variant="a"][data-theme="dark"] #home {
+[data-variant="a"][data-theme="dark"] #home::before {
   background: linear-gradient(
-    transparent, #0e192f 14%, #162944 36%, #1b304b 43%,
-    #15263c 56%, #0e1a2b 82%, transparent
+    transparent, #161615 14%, #1b1a19 36%, #1e1c1a 43%,
+    #1a1918 56%, #151514 82%, transparent
   );
 }

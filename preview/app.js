@@ -261,7 +261,19 @@
     schedule();
   }
 
+  function initHeader() {
+    var header = document.querySelector('header');
+    if (!header || root.dataset.variant !== 'a') return;
+    function syncHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    window.addEventListener('pageshow', syncHeader);
+    syncHeader();
+  }
+
   function start() {
+    initHeader();
     initTheme();
     initMotionPreference();
     initNav();

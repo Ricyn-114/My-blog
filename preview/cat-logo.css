@@ -12,8 +12,3 @@
   .cat-logo .cat-gaze { transition: transform 310ms ease-out }
   .cat-logo .cat-gaze.is-looking { transition-duration: 175ms }
 }
-
-/* Keep the link out of the grid whenever styles.css hides the cat. */
-@media (max-width: 365px) {
-  .cat-logo { display: none }
-}

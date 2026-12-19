@@ -45,7 +45,7 @@ h2, .note h2 {
 }
 
 .entry-title {
-  font: 600 clamp(20px, 2.5vw, 21px)/1.5 var(--font-serif);
+  font: 600 clamp(21px, 2.5vw, 24px)/1.5 var(--font-serif);
   letter-spacing: .025em;
 }
 
@@ -71,7 +71,8 @@ h2, .note h2 {
 .note dt { font-weight: 500 }
 
 #posts time {
-  font: 400 14px/1.5 var(--font-num);
+  color: var(--text);
+  font: 600 clamp(15px, 1.5vw, 16px)/1.5 var(--font-num);
   font-variant-numeric: tabular-nums;
   letter-spacing: .03em;
 }

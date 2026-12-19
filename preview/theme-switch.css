@@ -86,6 +86,7 @@
     }
     .sky-ears { transform-origin: 12px 37px; transition: transform .35s var(--settle) }
     .sky-fur { fill: #283c49; stroke-width: 1.35 }
+    [data-theme="dark"] .sky-fur { fill: var(--paper) }
     .sky-eyes { stroke: #fffaf0; stroke-width: 1.55; transition: d .14s }
     #theme-toggle:is(:hover,:focus-visible,[data-theme-reveal] *) .sky-cat {
       opacity: 1;

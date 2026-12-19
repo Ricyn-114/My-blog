@@ -17,9 +17,13 @@
   <link rel="stylesheet" href="journal-polish.css">
   <link rel="stylesheet" href="site-pages.css">
   <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="atmosphere.css">
+  <link rel="stylesheet" href="paper-details.css">
+  <script defer src="desk-tour.js"></script>
   <script src="scroll-reveal.js"></script>
 </head>
 <body id="top">
+  <div class="air" aria-hidden="true"><i></i><i></i><i></i></div>
   <header>
     <div class="toolbar">
       <a class="cat-logo" href="nav-a.html" aria-label="Ricyn 的博客首页">
@@ -125,11 +129,11 @@
     </div>
   </header>
 
-  <main class="journal notebook">
+  <main class="journal notebook portfolio">
     <div class="page-heading" data-reveal>
       <a href="nav-a.html">← 返回首页</a>
       <h1>作品集</h1>
-      <p>从每天多点的那几下鼠标，开始做点小工具。</p>
+      <p>给自己做些每天用得上的小工具。</p>
     </div>
     <section id="works" aria-label="DeskHub">
       <div class="project" data-reveal>
@@ -163,44 +167,46 @@
               <path fill="var(--paper)" d="M277 99c-9 0-9-13 0-13 3-14 21-13 22 0 10-1 12 12 3 12Z"/>
             </g>
           </g>
+          <g class="desk-ink" aria-hidden="true">
+            <path data-spot="links" d="M133 68C94 61 63 68 64 99S103 136 132 124Q143 118 140 91T115 68"/>
+            <path data-spot="folders" d="M222 69C170 63 153 70 155 92S182 116 213 114Q248 113 247 92T213 69"/>
+            <path data-spot="weather" d="M311 62Q265 54 264 88T311 104C338 88 322 58 297 62"/>
+          </g>
           <!-- 探头的小猫 -->
           <g fill="var(--paper)">
             <path d="M213 46q-5-6-2-16l1-17q0-3 3-1l13 9q10-3 19 0l12-10q2-2 3 1l2 17q5 10-1 17Z"/>
             <path d="M204 47c0-11 17-11 17 0l-.3 4c-1 9-17 9-17 0ZM255 46c1-10 17-11 17 0v4c-1 9-17 9-17 0Z"/>
           </g>
-          <path d="M226 33v3m22-4v3m-13 3q2 3 4 0m-30 19v-4m6 4v-4m46 3v-4m5 4v-4"/>
+          <path class="desk-eyes" d="M226 33v3m22-4v3"/>
+          <path d="M235 38q2 3 4 0m-30 19v-4m6 4v-4m46 3v-4m5 4v-4"/>
           <path class="pencil" d="M219 34l-15-3m14 6-16 1m54-4 16-4m-16 7 18 1"/>
           <!-- 键盘与鼠标 -->
           <path fill="var(--paper)" d="M89 250l187-2 15 17-216 2ZM75 267v4l215-2 1-4"/>
           <path class="pencil" d="M93 254l176-2m-180 6 184-2m-189 6 194-2m-174-6-5 8m16-8-3 8m15-8-3 8m16-8-1 7m13-7v3m12-3v3m13-3v3m12-3v3m12-3v3m12-4 1 8m12-8 2 8m12-8 2 7m11-7 4 7m7-7 5 7"/>
           <path d="M301 218c-7 20 69 1 38 26m-19 13c2-17 30-20 37-2 5 11-42 13-37 2ZM338 245l.3 6"/>
         </svg>
-        <div>
+        <div class="desk-overview">
           <h2 class="project-name">DeskHub <small>开发中</small></h2>
           <p>给自己做的 Windows 工作台。<span>把网站和文件夹收在一起，</span>给壁纸上的山留点空。</p>
+        </div>
+        <div class="desk-tour">
+          <dl>
+            <dt data-spot="links">常用网站</dt>
+            <dd>写代码时想不起一个方法怎么用，点一下就能翻到常查的文档。</dd>
+            <dt data-spot="folders">文件夹</dt>
+            <dd>把项目和讲义并排放好。打开项目，再去翻上次的资料，只要点两下。</dd>
+            <dt data-spot="weather">天气</dt>
+            <dd>屏幕右上角留给窗外。出门前看一眼气温和天色，再决定要不要带伞。</dd>
+          </dl>
         </div>
       </div>
     </section>
     <section class="note" data-reveal>
       <h2>先给山留个位置</h2>
-      <p>浏览器里有一排收藏夹，桌面上又有一排文件夹。开工前，我总要在这两排里各找一遍。于是想做一个能随手打开、用完就收起来的窗口，把经常一起用的东西放在一处。</p>
+      <p>浏览器里有一排收藏夹，桌面上又有一排文件夹。开工前，我总要在这两排里各找一遍。于是有了这个能随手打开、用完就收起来的窗口。</p>
+      <p>DeskHub 还在开发中。我一边用，一边挪动这些入口。有些东西画草图时觉得非放不可，用上几天，发现一次也没点过。</p>
+      <a class="related" href="article-desktop.html">读随笔《给桌面留一块空地》<span aria-hidden="true">→</span></a>
     </section>
-    <section class="note" data-reveal>
-      <h2>窗口里放什么</h2>
-      <dl>
-        <dt>常用网站</dt>
-        <dd>把常查的文档放在手边，不必每次都从书签里翻。</dd>
-        <dt>文件夹</dt>
-        <dd>项目和它的资料挨着放，点一下就能打开对应的目录。</dd>
-        <dt>天气</dt>
-        <dd>留一角给窗外，出门前看一眼气温和天色。</dd>
-      </dl>
-    </section>
-    <section class="note" data-reveal>
-      <h2>做到哪儿了</h2>
-      <p>DeskHub 还在开发中。我一边用，一边调整这些入口的位置，看看哪些值得一直留在桌上。</p>
-    </section>
-    <p class="postscript" data-reveal>更多小工具还在慢慢折腾。</p>
     <footer>
       <span>© Ricyn</span>
       <a href="#top">回到顶部 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>

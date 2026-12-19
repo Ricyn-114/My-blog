@@ -17,9 +17,12 @@
   <link rel="stylesheet" href="journal-polish.css">
   <link rel="stylesheet" href="site-pages.css">
   <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="atmosphere.css">
+  <link rel="stylesheet" href="paper-details.css">
   <script src="scroll-reveal.js"></script>
 </head>
 <body id="top">
+  <div class="air" aria-hidden="true"><i></i><i></i><i></i></div>
   <header>
     <div class="toolbar">
       <a class="cat-logo" href="nav-a.html" aria-label="Ricyn 的博客首页">
@@ -125,29 +128,60 @@
     </div>
   </header>
 
-  <main class="journal notebook">
+  <main class="journal notebook profile">
     <div class="page-heading" data-reveal>
       <a href="nav-a.html">← 返回首页</a>
       <h1>关于我</h1>
       <p>你好呀，我是 Ricyn。</p>
+      <svg class="sketch" viewBox="0 0 210 117" aria-hidden="true">
+        <path class="pale" d="M4 100l196-1m-178 7h31m105-1h30"/>
+        <g transform="rotate(2 85 84)">
+          <path class="paper" d="M31 86h112q6 0 6 6t-6 7H31q-6-6 0-13Z"/>
+          <path class="wash" d="M141 73H20q-10 7 0 14h121q-6-7 0-14Z"/>
+          <path class="pale" d="M27 78h89m-91 5h45m-30 9 89 .3"/>
+          <path class="sun-ink" d="M110 81h10v18l-5-4-5 5Z"/>
+        </g>
+        <path class="paper" d="M45 64C51 21 115 15 135 42Q154 66 124 74L62 72Z"/>
+        <path d="M101 29l4 8m10-6 1 5m7-2-.5 5M131 49q12 20-25 16"/>
+        <path class="paper" d="M73 59C64 63 55 75 91 75L125 74Q149 73 147 52Q145 41 137 46Q133 49 135 54Q137 65 118 65H91"/>
+        <path class="paper" d="M29 54l1-20q0-4 4-1l13 11q9-2 17 1l16-11q3-2 2 3L80 55Q86 80 51 75Q21 75 29 54Z"/>
+        <path d="M38 58q4 4 8 0m15 1q4 4 8 0M51 64q2 3 4 0 2 3 4 0M31 60l-12-2m13 7-11 2m55-6 11-3m-11 8 9 2"/>
+        <path class="paper" d="M43 73q-5 9-14 4t2-12m46 4q12 2 7 9t-15-4"/>
+        <g class="steam pale">
+          <path d="M169 54c-10-12 9-14 1-27m11 24c-6-7 8-12 3-19"/>
+        </g>
+        <path d="M185 71q20-6 13 7-3 7-14 8"/>
+        <path class="paper" d="M157 64l30-.5q.2 33-8 34h-12q-8 0-10-33Z"/>
+        <path class="accent" d="M169 65l1 11m-4 0h7v8h-7Z"/>
+      </svg>
     </div>
     <section class="note" data-reveal>
-      <h2>近期方向</h2>
-      <p>我在读计算机科学与技术，最近在学 Java 后端。写代码之余，也喜欢琢磨界面和动效。比如你刚刚点过的导航，鼠标移开以后，那一笔橙色该停在哪儿？</p>
+      <h2>最近在捣鼓什么</h2>
+      <p>我在读计算机科学与技术，最近在学 Java 后端。写代码之余，也喜欢琢磨界面和动效。写这个博客时，我在页头那一笔橙色上花了不少时间。鼠标移开以后，它该停在哪儿？滑回去要多快才顺眼？</p>
       <p>最近给自己做了个 Windows 工作台，叫 <a href="works.html">DeskHub</a>。每次打开电脑，都能顺手试试昨天改的地方。</p>
     </section>
     <section class="note" data-reveal>
-      <h2>日常偏好</h2>
-      <p>坐车喜欢<a href="posts.html#post-window">靠窗的位置</a>，看近处的树和远处的山一起往后走。喜欢猫，所以也在这儿给它们留了几个位置。试着在页头动一动鼠标，看看左上角那只。</p>
+      <h2>窗边和桌边</h2>
+      <p>坐车喜欢<a href="article-window.html">靠窗的位置</a>，看近处的树和远处的山一起往后走。我也喜欢猫，所以给它们留了几个位置。DeskHub 的显示器上趴着一只，左上角还有一只，鼠标靠近时它会偷偷看一眼。</p>
     </section>
     <section class="note" data-reveal>
       <h2>为什么想做这个博客</h2>
-      <p>工具做完了，过一阵子再看，很容易忘记当时为什么要改那一小处。想把作品和做它时的念头放在一起。以后翻到那张桌面的线稿，还能读到<a href="posts.html#post-desktop">那座被文件夹挡住的山</a>。</p>
+      <p>工具做完了，过一阵子再看，很容易忘记当时为什么要改那一小处。想把作品和做它时的念头放在一起。以后翻到那张桌面的线稿，还能读到<a href="article-desktop.html">那座被文件夹挡住的山</a>。</p>
     </section>
-    <section class="note" data-reveal>
-      <h2>以后怎么找到我</h2>
-      <p class="postscript">这里先留一行空白。等想好用哪种方式联系，就写在这儿。</p>
-    </section>
+    <div class="sign-off" data-reveal>
+      <p>谢谢你来坐坐。</p>
+      <a href="nav-a.html" aria-label="Ricyn 的博客首页">
+        <svg viewBox="0 0 263 111" aria-hidden="true" class="autograph">
+          <path class="flourish" d="M9 94Q94 74 210 83Q87 80 17 99Z"/>
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="5.8" d="M42 21Q32 43 20 77M9 40C13 21 79-2 80 17 81 30 47 47 30 48 41 44 57 73 74 78"/>
+            <path stroke-width="5.2" d="M84 41C71 67 73 75 97 53M121 42C126 29 103 37 97 55 92 73 114 66 135 42M137 37C125 64 132 75 158 35 149 75 131 114 119 101 106 87 166 60 179 34L169 62C177 47 205 12 198 42 188 79 217 52 226 43"/>
+            <path stroke-width="7" d="m90 27 1-2"/>
+          </g>
+          <path class="spark" d="M224 25Q222 17 224 8Q228 3 229 9L226 25ZM233 29Q238 18 246 11Q253 9 250 15L235 31ZM240 37Q256 29 258 33Q261 37 241 40Z"/>
+        </svg>
+      </a>
+    </div>
     <footer>
       <span>© Ricyn</span>
       <a href="#top">回到顶部 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>

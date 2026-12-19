@@ -12,20 +12,17 @@
     (left.cy.baseVal.value + right.cy.baseVal.value) / 2
   );
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const hiddenByLayout = matchMedia('(max-width: 365px)');
   let timer;
   let blink;
   let hovering = false;
   let origin;
-  let attentionTimer;
-  let attentive = false;
   let targetX = 0;
   let targetY = 0;
   let frame;
 
   function scheduleBlink() {
     clearTimeout(timer);
-    if (!motion.matches || hiddenByLayout.matches || !document.hasFocus() || document.hidden || hovering) return;
+    if (!motion.matches || !document.hasFocus() || document.hidden || hovering) return;
     timer = setTimeout(() => {
       closeEyes(false);
       scheduleBlink();
@@ -62,19 +59,11 @@
   }
 
   function lookAway() {
-    clearTimeout(attentionTimer);
-    attentionTimer = undefined;
     cancelAnimationFrame(frame);
     frame = undefined;
-    attentive = false;
     targetX = targetY = 0;
     gaze.classList.remove('is-looking');
     gaze.style.removeProperty('transform');
-  }
-
-  function smoothstep(start, end, distance) {
-    const t = Math.max(0, Math.min(1, (distance - start) / (end - start)));
-    return t * t * (3 - 2 * t);
   }
 
   function look() {
@@ -84,7 +73,7 @@
   }
 
   function notice(event) {
-    if (event.pointerType === 'touch' || !motion.matches || hiddenByLayout.matches || !document.hasFocus()) return;
+    if (event.pointerType === 'touch' || !motion.matches || !document.hasFocus()) return;
 
     // The sticky header stays put. Measure the head, never the moving eyes.
     if (!origin) {
@@ -96,29 +85,14 @@
     }
     const dx = event.clientX - origin.x;
     const dy = event.clientY - origin.y;
-    const distance = Math.hypot(dx, dy);
-    if (distance >= 156) {
-      if (attentive || attentionTimer !== undefined) lookAway();
-      return;
-    }
-
-    // Ignore a brief pass across the logo. Keep only the latest direction.
-    if (!attentive && attentionTimer === undefined) {
-      attentionTimer = setTimeout(() => {
-        attentionTimer = undefined;
-        attentive = true;
-        look();
-      }, 65);
-    }
-    const strength = smoothstep(5, 26, distance) * (1 - smoothstep(58, 156, distance));
-    const scale = strength / Math.max(1, distance);
-    const x = (dx * origin.cos + dy * origin.sin) * scale * 1.45;
-    const y = (dy * origin.cos - dx * origin.sin) * scale * 1.05;
-    if (strength && Math.hypot(x - targetX, y - targetY) < .055) return;
+    // Ease out near the face, then cap the offset without losing direction.
+    const scale = 1 / Math.hypot(dx, dy, 26);
+    const x = (dx * origin.cos + dy * origin.sin) * scale * 2.1;
+    const y = (dy * origin.cos - dx * origin.sin) * scale * 1.65;
     if (x === targetX && y === targetY) return;
     targetX = x;
     targetY = y;
-    if (attentive && frame === undefined) frame = requestAnimationFrame(look);
+    if (frame === undefined) frame = requestAnimationFrame(look);
   }
 
   logo.addEventListener('pointerenter', event => {
@@ -150,7 +124,6 @@
   document.addEventListener('pointerleave', sync);
   document.addEventListener('pointercancel', sync);
   motion.addEventListener('change', sync);
-  hiddenByLayout.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   scheduleBlink();
 })();

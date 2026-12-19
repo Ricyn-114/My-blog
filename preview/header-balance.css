@@ -6,7 +6,7 @@
     padding-top: clamp(8px, 1.4svh, 14px);
   }
 
-  /* 两端热区等大。实心猫脸略收，给日月的细线多留一点尺寸。 */
+  /* 两端热区等大，猫须和日月外缘留在热区内。 */
   [data-variant="a"] .cat-logo,
   [data-variant="a"] #theme-toggle {
     display: grid;
@@ -15,7 +15,7 @@
     height: 50px;
   }
   [data-variant="a"] .cat-logo .cat {
-    width: 40px;
+    width: 47px;
     margin-bottom: 2px;
   }
   [data-variant="a"] #theme-toggle .theme-sky { width: 46px }

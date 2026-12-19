@@ -6,16 +6,7 @@
   // 在解析正文之前启用入场样式，脚本缺失时则保留可见的静态页面。
   if (animate) root.classList.add('reveal');
 
-  function openEntry() {
-    const entry = document.getElementById(location.hash.slice(1));
-    if (!entry?.matches('#posts details')) return;
-    entry.open = true;
-    entry.scrollIntoView({ behavior: 'instant', block: 'start' });
-  }
-
-  window.addEventListener('hashchange', openEntry);
   document.addEventListener('DOMContentLoaded', () => {
-    openEntry();
     if (!animate || reduced.matches) {
       root.classList.remove('reveal');
       return;

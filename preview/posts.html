@@ -17,9 +17,12 @@
   <link rel="stylesheet" href="journal-polish.css">
   <link rel="stylesheet" href="site-pages.css">
   <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="atmosphere.css">
+  <link rel="stylesheet" href="paper-details.css">
   <script src="scroll-reveal.js"></script>
 </head>
 <body id="top">
+  <div class="air" aria-hidden="true"><i></i><i></i><i></i></div>
   <header>
     <div class="toolbar">
       <a class="cat-logo" href="nav-a.html" aria-label="Ricyn 的博客首页">
@@ -130,36 +133,36 @@
       <a href="nav-a.html">← 返回首页</a>
       <h1>文章与随笔</h1>
       <p>写下做东西时的念头，也记一点路上的见闻。</p>
+      <svg class="sketch" viewBox="0 0 180 100" aria-hidden="true">
+        <g transform="rotate(-7 85 52)">
+          <path class="wash" d="M15 24Q56 11 84 28Q110 12 154 23L161 81Q112 73 89 89Q62 72 18 82Z"/>
+          <path class="paper" d="M20 19Q55 9 84 24Q113 7 149 18L154 74Q114 65 89 83Q53 66 23 75Z"/>
+          <path d="M84 24l5 59m-65-4q32-7 61 7m9-2q27-14 57-7"/>
+          <path class="pale" d="M33 31q18-4 38 2m-37 7q21-4 38 2m-37 8q17-3 32 1m-32 8q13-2 25 0m39-26q12-6 35-6m-34 15q16-6 36-6m-35 15q19-6 30-5m-29 14q9-3 13-3"/>
+          <path class="sun-ink" d="M108 15l2 25 6-6 6 5-2-26Z"/>
+        </g>
+        <g transform="translate(153 44) rotate(34)">
+          <path class="paper" d="M0 0q4-2 9 0v45L4 57 0 45Z"/>
+          <path d="M1 7h7M0 45h9M4 12v30"/>
+        </g>
+        <path class="accent" d="M16 17l-5-7m17 2-2-8M10 26l-6-2"/>
+      </svg>
     </div>
     <section id="posts" aria-label="按日期排列的文章">
-      <details id="post-desktop" data-reveal>
-        <summary>
-          <time datetime="2026-12-18">2026.12.18</time>
-          <span class="entry-title">给桌面留一块空地</span>
-          <span class="excerpt" aria-hidden="true">每天用的东西排在左边，今天要用的放在右边，中间那块，留给山。</span>
-        </summary>
-        <article>
-          <p>桌面有一种很奇怪的吸引力。下载时还想着「先放这儿，一会儿就挪走」，回过神来，壁纸上的山顶已经站满了文件夹。</p>
-          <p>要是把它们一股脑儿塞进一个叫「整理」的文件夹呢？山是露出来了，找一张昨天的截图却像在考古。</p>
-          <p>也许留一块空地就够了。每天用的东西排在左边，今天要用的放在右边，中间那块，留给山。</p>
-        </article>
-      </details>
-      <details id="post-window" data-reveal>
-        <summary>
-          <time datetime="2026-09-05">2026.09.05</time>
-          <span class="entry-title">靠窗的位置</span>
-          <span class="excerpt" aria-hidden="true">坐车靠窗有个小小的好处，可以同时看见好几个速度的世界。</span>
-        </summary>
-        <article>
-          <p>坐车靠窗有个小小的好处，可以同时看见好几个速度的世界。</p>
-          <p>草叶刷地一下就过去了，远处的房子慢悠悠地往后退。再远一点的云就很厉害，车开了半天，还在原地。</p>
-          <p>要看海的话，希望窗边坐的是一只猫。这样就能顺便看看，猫会盯着哪一个世界。</p>
-        </article>
-      </details>
+      <a id="post-desktop" class="entry" data-reveal href="article-desktop.html">
+        <time datetime="2026-12-18">2026.12.18</time>
+        <span class="entry-title">给桌面留一块空地</span>
+        <span class="excerpt">每天用的东西排在左边，今天要用的放在右边，中间那块，留给山。</span>
+      </a>
+      <a id="post-window" class="entry" data-reveal href="article-window.html">
+        <time datetime="2026-09-05">2026.09.05</time>
+        <span class="entry-title">靠窗的位置</span>
+        <span class="excerpt">坐车靠窗有个小小的好处，可以同时看见好几个速度的世界。</span>
+      </a>
     </section>
     <footer>
       <span>© Ricyn</span>
-      <a href="#top">回到顶部 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      <a href="works.html">去看作品集 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </footer>
   </main>
 </body>
