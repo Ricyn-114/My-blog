@@ -1,0 +1,94 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" id="dark" viewBox="0 0 640 480"
+     fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <title>猫羽雫趴在桌沿，怀里抱着一只小猫团子</title>
+  <style>
+    :root { color: #514740; --spark: #dc874b }
+    :root:target { color: #f3e8d6; --spark: #ffc480; stroke-width: 2.9 }
+    .night, :target .day { display: none }
+    :target .night { display: inline }
+    .fine { stroke-width: 2.15 }
+    .light { stroke-width: 1.75 }
+    .spark { stroke: var(--spark) }
+  </style>
+  <defs>
+    <g id="lashes">
+      <path d="M217 228q4 6 13 5 27-8 49 4" stroke-width="5.2"/>
+      <path d="M218 239q7-1 12-6m6-2c-4 29 4 46 21 46s22-22 17-42"/>
+    </g>
+    <g id="iris">
+      <path class="fine" d="M248 240q-5 20 8 20 9-1 8-10"/>
+      <circle cx="262" cy="244" r="5.6" class="fine"/>
+      <path class="light" d="M254 268q5 2 10-1"/>
+    </g>
+  </defs>
+
+  <!-- 轮廓在交接处断开，纸色从每一笔之间透出。 -->
+  <path d="M151 179Q124 134 114 86Q112 73 125 75Q177 78 212 86
+           M364 72Q389 42 436 21Q448 16 449 30Q454 84 444 133"/>
+  <path class="fine" d="M145 137q-11-21-17-47 27 9 48 23M404 87q13-24 32-45 4 32-3 60"/>
+  <path class="light" d="M154 155l-8-28 10 7-4-17 11 13m247-32 14-17-4 17 11-8-3 21"/>
+  <path d="M180 291Q149 232 151 179Q153 117 212 86Q246 68 289 65
+           Q334 60 364 72Q415 89 444 133"/>
+  <circle cx="458" cy="160" r="30"/>
+  <path class="fine" d="M439 155q2-10 13-14m18 36q5-3 7-10"/>
+  <path d="M151 188c-30 5-25 49 7 49M136 151C90 195 166 365 89 395
+           q29 1 52-17-16 26-42 33 36 15 96 19
+           M488 161C530 196 505 320 558 360q-17 0-31-10 10 60-69 81"/>
+  <path class="fine" d="M144 245C147 286 170 331 141 378M527 350Q495 316 495 242
+           M487 382Q510 334 485 276M131 411q17-5 24-19"/>
+  <path d="M180 291Q193 342 219 369M258 379Q217 335 211 227
+           Q228 217 236 191L239 205Q250 188 253 161
+           Q262 210 310 243L320 222L318 236Q354 201 351 138Q379 183 407 198
+           Q427 248 411 299Q392 333 354 340
+           M465 189Q475 222 461 301Q453 347 458 379"/>
+  <path class="fine" d="M211 227q-5-39 8-68M253 161q-1-34 15-58M320 222q6-34-7-73
+           M351 138q-1-17-15-33M407 198q11 8 22 10M413 343Q437 292 430 236"/>
+  <path class="light" d="M183 178q5-45 47-72m46 30q-4 44 20 73m79-91q22 15 37 48
+           M182 244q-1 29 12 59M445 307q-7 25-6 53"/>
+  <path d="M225 317Q247 343 276 346"/>
+
+  <!-- 歪头的角度和两个表情共用一只眼睛。 -->
+  <g transform="rotate(-9 306 219)">
+    <path class="fine" d="M233 210q12-6 23-4m111-1q13-2 24 6"/>
+    <use href="#lashes" x="6"/>
+    <use href="#iris" x="6"/>
+    <g class="day">
+      <use href="#lashes" transform="translate(620 0) scale(-1 1)"/>
+      <use href="#iris" x="109"/>
+      <path d="M298 301q6 10 15 0 8 10 15 0" stroke-width="3.8"/>
+    </g>
+    <g class="night">
+      <path d="M349 260q17-17 44-11l-9 5" stroke-width="5"/>
+      <path d="M384 247l9-5" class="fine"/>
+      <path d="M298 297q14 4 31 0-4 20-15 20t-16-20Z"/>
+      <path class="fine" d="m314 300 5 7 4-8"/>
+    </g>
+    <path class="fine" d="M221 292l5-8m6 8 5-8m6 6 3-5m131 5 3-5m6 7 5-8m6 8 5-8"/>
+  </g>
+
+  <!-- 团子的两侧留给伸出袖口的手。 -->
+  <path d="M273 379Q270 353 284 325Q287 318 310 339Q342 335 373 342
+           Q399 324 403 333Q413 354 406 385M287 407Q300 428 336 430Q376 435 394 410"/>
+  <path class="fine" d="M284 348l6-12 10 8m85 6 12-8 4 14"/>
+  <path d="M315 370l-1 13m51-7-1 13" stroke-width="5"/>
+  <path d="M331 394q4 6 9 1 4 6 9 1m-51-5 5 1m72 6 5 1" class="fine"/>
+  <path d="M251 382Q267 373 285 383Q300 393 290 398Q293 407 276 411
+           M420 386Q401 382 391 392Q384 398 391 403Q387 410 399 412"/>
+  <path class="fine" d="M290 398q-3-4-9-6m110 11 6-5"/>
+  <path d="M165 388Q172 357 219 369Q255 377 271 391Q281 404 268 429
+           Q252 436 195 430Q156 426 165 388Z
+           M401 398Q423 380 458 379Q492 380 488 407Q483 438 405 430Q396 420 401 398Z"/>
+  <path class="fine" d="M251 382q14 17 3 49m162-42q-10 19 2 42M173 400q0-6 5-11m286 0q8 1 12 9"/>
+  <g class="fine" transform="translate(213 401) rotate(12)">
+    <path d="M-10 6Q0-12 10 6Q14 14 0 11Q-14 14-10 6Z"/>
+    <ellipse cx="-11" cy="-5" rx="3.2" ry="4.4"/>
+    <ellipse cy="-11" rx="3.4" ry="4.5"/>
+    <ellipse cx="11" cy="-5" rx="3.2" ry="4.4"/>
+  </g>
+  <path class="fine" d="M56 429h14m11 0 70 1m346 0h67m11 0h19"/>
+
+  <g class="spark">
+    <path class="day" d="M506 94l14-18m-5 34 22-9m-18 24 12 2" stroke-width="5"/>
+    <path class="night" d="M512 99c-25-20-4-37 8-22 19-17 38 8-8 22Z" stroke-width="3.6"/>
+  </g>
+</svg>

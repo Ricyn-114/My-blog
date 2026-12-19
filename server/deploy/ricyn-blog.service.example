@@ -1,0 +1,15 @@
+[Unit]
+Description=Ricyn Blog
+After=network.target
+
+[Service]
+User=ricyn
+WorkingDirectory=/opt/ricyn/server
+EnvironmentFile=/etc/ricyn-blog.env
+ExecStart=/usr/bin/java -Xms128m -Xmx384m -jar blog.jar
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

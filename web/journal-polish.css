@@ -1,0 +1,163 @@
+#posts { --date-column: 8.25rem }
+#posts h2 { margin-bottom: .4em }
+
+#posts summary {
+  display: grid;
+  grid-template-columns: var(--date-column) 1fr 1rem;
+  gap: .32em 0;
+  padding: 26px 0;
+  transition: color .18s;
+}
+#posts time {
+  padding-left: 3px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .055em;
+}
+#posts summary::after {
+  grid-area: 1 / 3;
+  margin: 0;
+  color: var(--quiet);
+}
+#posts summary:is(:hover, :focus-visible),
+#posts summary:is(:hover, :focus-visible)::after,
+#posts [open] summary::after { color: var(--link) }
+
+.entry-title {
+  width: fit-content;
+  position: relative;
+  font: 500 24px/1.5 var(--script);
+  letter-spacing: .035em;
+}
+.entry-title::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--accent);
+  opacity: .5;
+  border-radius: 80% 25% 70% 20%;
+  transform: scaleX(0) rotate(-1deg);
+  transform-origin: left;
+  transition: transform .22s ease-out;
+}
+summary:is(:hover, :focus-visible) .entry-title::after { transform: rotate(-1deg) }
+.excerpt { display: none }
+@media (min-width: 621px) {
+  #posts details:not([open]) .excerpt {
+    display: block;
+    grid-column: 2;
+    color: var(--quiet);
+    font: 17px/1.75 var(--script);
+  }
+}
+
+#posts article {
+  margin: 0 3% 34px var(--date-column);
+  border-left: 1px solid var(--line);
+  padding: 0 0 0 1.45em;
+  font: 19px/2 var(--script);
+  letter-spacing: .02em;
+}
+#posts article p + p { margin-top: .8em }
+@media (prefers-reduced-motion: no-preference) {
+  #posts [open] article { animation: reveal-entry .25s ease-out }
+  @keyframes reveal-entry { from { opacity: 0; transform: translateY(-4px) } }
+}
+
+#about p {
+  font: 20px/2 var(--script);
+  letter-spacing: .025em;
+}
+#about dl {
+  width: fit-content;
+  margin: 24px 0 0;
+  padding-top: 19px;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: .3em;
+  font: 17px/1.85 var(--script);
+}
+#about dt { color: var(--quiet) }
+#about dt::after { content: "·"; margin: 0 .65em; color: var(--accent) }
+#about dd { margin: 0 }
+.journal footer { font: 16px/1.6 var(--script); padding-block: 22px 38px }
+.journal footer a { transition: color .18s }
+.journal footer a:is(:hover, :focus-visible) { color: var(--link) }
+.journal footer a svg { transition: transform .18s }
+.journal footer a:is(:hover, :focus-visible) svg { transform: translateY(-3px) }
+
+@media (min-width: 621px) and (max-width: 940px) {
+  #posts details:not([open]) .excerpt {
+    font-size: 16px;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 620px) {
+  #posts summary { grid-template-columns: 1fr 1rem; padding-block: 18px }
+  #posts summary::after { grid-area: 1 / 2 / 3 / 3 }
+  #posts time { padding: 0; font-size: 14px }
+  .entry-title { font-size: 21px }
+  #posts article { margin: 0 0 24px; padding-left: .85em; font-size: 17px }
+  #about p { font-size: 18px; text-wrap: balance }
+  #about p br { display: none }
+  #about dl { font-size: 15px }
+  #about dt::after { margin: 0 .25em }
+}
+
+.section-rail { display: none }
+@media (min-width: 1180px) and (min-height: 350px) {
+  .section-rail[data-ready] {
+    display: block;
+    position: fixed;
+    z-index: 2;
+    top: max(50%, var(--bar) + 136px);
+    transform: translateY(-50%);
+    right: max(18px, 10vw - 100px, 50vw - 760px);
+    width: 92px;
+    height: 256px;
+    color: var(--quiet);
+    font: 16px/1.5 var(--script);
+  }
+  .section-rail svg[aria-hidden] {
+    position: absolute;
+    width: 36px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .section-rail path {
+    stroke: color-mix(in srgb, var(--quiet) 60%, var(--line));
+    stroke-width: 1.15;
+    /* 每段八笔，让虚线的空隙正好落在圆心。 */
+    stroke-dasharray: .24 .76;
+    stroke-dashoffset: .62;
+  }
+  .rail-ink { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5 }
+  .section-rail a {
+    position: absolute;
+    inset-inline: 0;
+    top: var(--y);
+    transform: translateY(-50%);
+    padding-left: calc(var(--x) + 13px);
+    line-height: 40px;
+    transition: color .18s;
+  }
+  .section-rail a::before {
+    content: "";
+    position: absolute;
+    left: var(--x);
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 5px;
+    height: 5px;
+    border: 1px solid currentColor;
+    background: var(--paper);
+    border-radius: 50%;
+  }
+  .section-rail a:is([aria-current], :hover, :focus-visible) { color: var(--link) }
+  /* 字体替换或放大挤占右侧空白时，只留可聚焦的节点。 */
+  .section-rail[data-compact] { right: 5px; width: 38px }
+  .section-rail[data-compact] a { padding: 0; font-size: 0 }
+}

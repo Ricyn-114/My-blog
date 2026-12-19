@@ -1,0 +1,21 @@
+server {
+    listen 80;
+    server_name blog.example.com;
+    return 301 https://blog.example.com$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name blog.example.com;
+    ssl_certificate /etc/nginx/ssl/fullchain.pem;
+    ssl_certificate_key /etc/nginx/ssl/privkey.pem;
+
+    root /opt/ricyn/web;
+    index index.html;
+    location / { try_files $uri $uri/ =404; }
+    location /api/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}

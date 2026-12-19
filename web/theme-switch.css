@@ -1,0 +1,120 @@
+/* 车窗边。仅在不支持 CSS 路径的浏览器沿用备用图标。 */
+#theme-toggle .theme-sky { display: none }
+
+@media screen {
+  @supports (d: path("M0 0L1 1")) {
+    #theme-toggle {
+      --drift: cubic-bezier(.25,.72,.25,1);
+      --settle: cubic-bezier(.23,1.38,.44,1);
+      background: none;
+      color: var(--ink);
+      transform: none;
+      transition: none;
+    }
+    #theme-toggle :is(.moon,.sun) { display: none }
+    #theme-toggle .theme-sky {
+      display: block;
+      width: 42px;
+      pointer-events: none;
+      transition: transform .32s var(--settle);
+    }
+    #theme-toggle:active .theme-sky {
+      transform: translateY(1px) scale(.89);
+      transition: transform .08s ease-out;
+    }
+    .sky-orbit, .sky-disc, .sky-rays path { transform-origin: 22px 22px }
+    .sky-orbit { transition: transform .32s var(--drift) }
+    /* 快照期间浏览器会暂时撤掉 :hover，保持窗边的猫在原位。 */
+    #theme-toggle:is(:hover,:focus-visible,[data-theme-reveal] *) .sky-orbit {
+      transform: translate(5.5px,-4.5px) scale(.92);
+    }
+
+    /* 同一笔外弧，最后两段从凸弧收成月牙；内侧短笔仿海面反光。 */
+    .sky-disc {
+      transform: scale(.65);
+      transition: transform .48s var(--drift) .04s;
+    }
+    .sky-phase {
+      fill: #ffb452;
+      stroke-width: 2.9;
+      transition: d .46s cubic-bezier(.45,.05,.25,1), fill .4s, stroke-width .42s;
+    }
+    .sky-glint { stroke: #fffaf0; stroke-width: 2.2; transition: stroke .32s }
+    [data-theme="dark"] .sky-disc {
+      transform: scale(1);
+      transition-timing-function: var(--settle);
+    }
+    [data-theme="dark"] .sky-phase {
+      d: path("M19.2 10.45C13.7 11.6 10.1 16.2 10.3 22.5C10.5 29.3 15.6 33.9 22.4 33.65C27.9 33.45 32.5 29.7 33.55 24.3C27.63 27.45 21.7 25.86 18.95 21.95C16.75 18.79 16.9 13.96 19.2 10.45Z");
+      fill: var(--ink);
+      stroke-width: 1.5;
+      transition-delay: .06s, 0s, 0s;
+    }
+    [data-theme="dark"] .sky-glint { stroke: var(--accent) }
+
+    /* 先收光，再逐颗点星。返程的两组光芒错开伸出。 */
+    .sky-rays path {
+      stroke-width: 2;
+      transition: transform .32s var(--settle) .28s, opacity .18s .28s;
+    }
+    .sky-rays path + path { stroke: var(--accent); transition-delay: .35s }
+    [data-theme="dark"] .sky-rays path {
+      opacity: 0;
+      transform: scale(.54);
+      transition: transform .21s var(--drift), opacity .14s;
+    }
+    .sky-stars > * {
+      fill: var(--accent);
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0);
+      transition: transform .19s var(--drift), opacity .16s;
+    }
+    [data-theme="dark"] .sky-stars > * {
+      opacity: 1;
+      transform: scale(1);
+      transition: transform .31s var(--settle) .24s, opacity .12s .24s;
+    }
+    [data-theme="dark"] .sky-stars > :nth-child(2) { fill: var(--ink); transition-delay: .33s }
+    [data-theme="dark"] .sky-stars > :last-child { transition-delay: .41s }
+
+    .sky-cat {
+      opacity: 0;
+      transform: translate(-1.7px,10px);
+      transition: transform .18s ease-in, opacity .14s;
+    }
+    .sky-ears { transform-origin: 12px 37px; transition: transform .35s var(--settle) }
+    .sky-fur { fill: #283c49; stroke-width: 1.35 }
+    [data-theme="dark"] .sky-fur { fill: var(--paper) }
+    .sky-eyes { stroke: #fffaf0; stroke-width: 1.55; transition: d .14s }
+    #theme-toggle:is(:hover,:focus-visible,[data-theme-reveal] *) .sky-cat {
+      opacity: 1;
+      transform: translate(-1.7px,1.8px);
+      transition: transform .32s var(--settle) .05s, opacity .14s .05s;
+    }
+    #theme-toggle:is(:hover,:focus-visible,[data-theme-reveal] *) .sky-ears { transform: rotate(-7deg) }
+    #theme-toggle:active .sky-ears { transform: scaleY(.89); transition: transform .08s }
+    #theme-toggle:active .sky-eyes { d: path("M9.6 33l1.4 .3m3.5-.1 1.5-.5"); transition-duration: .05s }
+  }
+}
+
+/* 旧纸保持不动，直接裁出新纸。停掉原本的渐变，避免海景在圆内再淡入一次。 */
+[data-theme-reveal] body,
+[data-theme-reveal] header,
+[data-theme-reveal] .coast::before,
+[data-theme-reveal] .coast::after { transition: none }
+[data-theme-reveal]::view-transition { pointer-events: none }
+[data-theme-reveal]::view-transition-group(root),
+[data-theme-reveal]::view-transition-old(root),
+[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+[data-theme-reveal]::view-transition-new(root) {
+  animation: theme-reveal .68s cubic-bezier(.36,.12,.27,1) both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-center)) }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-center)) }
+}

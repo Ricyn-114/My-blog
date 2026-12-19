@@ -1,0 +1,240 @@
+/* 在页边留一幅和文章内容有关的铅笔小画。 */
+.sketch[aria-hidden] {
+  display: block;
+  width: 172px;
+  color: color-mix(in srgb, var(--ink) 86%, var(--quiet));
+  stroke-width: 2.15;
+  overflow: visible;
+}
+.sketch .pale { stroke-width: 1.45; opacity: .64 }
+.sketch .paper { fill: var(--paper) }
+.sketch .wash { fill: var(--tint) }
+.sketch .sun-ink { fill: var(--accent); stroke: none; fill-opacity: .78 }
+.accent { stroke: var(--accent) }
+.page-heading { position: relative; padding-top: clamp(18px, 4vw, 56px) }
+.page-heading .sketch {
+  position: absolute;
+  bottom: 42px;
+  right: 1%;
+  width: min(24%, 170px);
+}
+.profile .page-heading .sketch { width: min(29%, 212px); bottom: 32px }
+.profile .page-heading p {
+  font: 400 clamp(19px, 2.6vw, 22px)/1.7 var(--font-serif);
+  color: var(--ink);
+}
+.note p { text-wrap: pretty; line-break: strict }
+.note h2 { font-size: clamp(21px, 3vw, 25px); margin-bottom: 18px }
+.note a, .prose a, .related {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 64%, transparent);
+  text-decoration-thickness: .095em;
+  text-underline-offset: .3em;
+  transition: text-decoration-color .2s, color .2s;
+}
+:is(.note a, .prose a, .related):is(:hover, :focus-visible) {
+  text-decoration-color: var(--accent);
+  color: var(--ink);
+}
+.sign-off {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--quiet);
+  margin: 0 0 36px;
+  font: 400 17px/1.75 var(--font-serif);
+}
+.sign-off a { width: 90px; color: var(--ink); transition: transform .22s ease }
+.sign-off a:is(:hover,:focus-visible) { transform: rotate(4deg) }
+.notebook:has(#posts) footer a:is(:hover, :focus-visible) svg { transform: translateX(3px) }
+.notebook #posts { padding-bottom: 68px }
+.notebook .entry { padding-block: 28px }
+.notebook .entry:last-child { border: none }
+.entry { position: relative; isolation: isolate; transition: color .18s; scroll-margin-top: 20px }
+.overview .entry { padding-block: 24px; row-gap: 7px }
+.entry::before {
+  content: "";
+  position: absolute;
+  inset: 3px -14px;
+  z-index: -1;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+  opacity: 0;
+  transition: opacity .18s;
+}
+.entry:is(:hover, :focus-visible)::before { opacity: 1 }
+.entry::after {
+  content: "→";
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: 23px;
+  transition: transform .25s;
+}
+.entry:is(:hover, :focus-visible)::after { transform: translateX(5px) }
+.entry:is(:active, :target) .entry-title::after { transform: scaleX(1) rotate(-1deg) }
+.entry .excerpt { padding-right: 14px; text-wrap: pretty }
+.entry:target .entry-title::after { opacity: .35 }
+.entry:target .entry-title { color: var(--link) }
+.journal footer { align-items: center; padding-block: 18px 30px }
+.journal footer a { gap: 9px }
+
+.desk-link { display: block; width: 100%; max-width: 410px }
+.portfolio { width: min(86%, 866px) }
+[data-variant="a"] .portfolio #works .project {
+  grid-template-columns: 50% minmax(0, 1fr);
+  gap: 20px 7%;
+  align-items: start;
+}
+.portfolio .desk-sketch {
+  grid-row: 1 / 3;
+  align-self: center;
+}
+.portfolio .desk-overview { align-self: end }
+.portfolio .desk-tour { width: 100%; min-width: 0 }
+.portfolio .related {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: 12px;
+  text-decoration: none;
+}
+.related span { font-size: 19px; transition: transform .25s }
+.related:is(:hover, :focus-visible) span { transform: translateX(4px) }
+#works .project-name { gap: 18px; align-items: baseline }
+#works small::before {
+  content: "";
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: .55em;
+  vertical-align: .17em;
+}
+.desk-ink path { stroke: var(--accent); stroke-width: 2.25; opacity: 0 }
+.desk-ink .selectable { pointer-events: bounding-box; cursor: pointer }
+@media (hover: hover) and (pointer: fine) {
+  .desk-ink .selectable:not(.marked):hover { opacity: .42; stroke-dasharray: 2 5 }
+}
+.desk-ink .marked { opacity: .85 }
+.desk-tour .tour-tabs { display: flex; gap: clamp(26px, 4vw, 40px) }
+.tour-tabs button {
+  display: block;
+  border-radius: 0;
+  width: auto;
+  min-width: 46px;
+  height: 44px;
+  font: 500 16px/1.5 var(--font-sans);
+  letter-spacing: .04em;
+  color: var(--quiet);
+}
+.tour-tabs button:is([aria-selected="true"], :hover, :focus-visible) {
+  background: none;
+  color: var(--link);
+  transform: none;
+}
+.tour-tabs button::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  inset: auto 0 1px;
+  background: var(--accent);
+  border-radius: 80% 10% 75% 20%;
+  transform-origin: left;
+  transform: scaleX(0) rotate(-2deg);
+  transition: transform .23s ease;
+}
+.tour-tabs button[aria-selected="true"]::after { transform: scaleX(1) rotate(-2deg) }
+.desk-tour dd { margin: 0 0 .6em }
+[data-variant="a"] #works .desk-tour p[role="tabpanel"] {
+  min-height: 3.6em;
+  font: 400 var(--caption-size)/1.8 var(--font-sans);
+  margin: 14px 0 0;
+  text-align: left;
+  color: var(--quiet);
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  [data-variant="a"] .portfolio #works .project { justify-items: start; text-align: left }
+  [data-variant="a"] .portfolio #works .project-name { justify-content: start }
+}
+@media (max-width: 760px) {
+  [data-variant="a"] .portfolio #works .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 21px;
+  }
+  .portfolio .desk-sketch { grid-row: 2 }
+  .portfolio .desk-tour { max-width: 395px }
+  .desk-tour .tour-tabs { margin: auto; justify-content: space-around }
+  [data-variant="a"] #works .desk-tour p[role="tabpanel"] { text-align: center; text-wrap: balance }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-ink .marked { animation: ring .64s ease-out }
+  @keyframes ring {
+    from { stroke-dasharray: 0 280; opacity: 0 }
+    to { stroke-dasharray: 280 280; opacity: .85 }
+  }
+  .desk-sketch:hover .desk-eyes, .desk-link:focus-visible .desk-eyes {
+    transform-origin: 236px 34px;
+    animation: desk-blink .42s ease-in-out;
+  }
+  @keyframes desk-blink { 45%, 58% { transform: scaleY(.12) } }
+  .steam { animation: steam 5s ease-in-out infinite alternate }
+  @keyframes steam { to { opacity: .24; transform: translate(2px, -5px) } }
+  .desk-tour [role="tabpanel"]:not([hidden]) { animation: turn-note .3s ease-out }
+  @keyframes turn-note { from { opacity: .14; translate: 0 3px } }
+}
+@media (max-width: 620px) {
+  .page-heading { padding-bottom: 30px }
+  .page-heading .sketch { bottom: auto; top: 57px; right: 0; width: min(28%, 126px) }
+  .profile .page-heading .sketch { bottom: 42px; top: auto; width: min(39%, 160px) }
+  .entry .excerpt { padding: 0 }
+  .entry::after { grid-row: 2 }
+  .notebook .entry { padding-block: 23px }
+  .notebook #posts { padding-bottom: 36px }
+  .desk-tour .tour-tabs { justify-content: space-between; max-width: 310px }
+}
+@media (max-width: 365px) {
+  [data-nav] { gap: 7px }
+  .page-heading .sketch { top: 25px; width: 25% }
+  .profile .page-heading .sketch { bottom: 68px; width: 36% }
+  [data-variant="a"] #home .hero-note { max-width: 96%; font-size: 13px }
+}
+@media (orientation: portrait) and (max-width: 500px) and (max-height: 645px) {
+  [data-variant="a"] #home { padding: 6px 0 62px }
+  [data-variant="a"] #home .spread { gap: 8px }
+  [data-variant="a"] #home .intro h1 { width: 118px; margin-bottom: 9px }
+  [data-variant="a"] #home .intro p { font-size: 17px; line-height: 1.68 }
+  [data-variant="a"] #home .hero-note { margin-top: 10px; padding-top: 9px }
+  [data-variant="a"] #home .down { bottom: 3px; font-size: 13px }
+}
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 520px) {
+  :root { --bar: 64px }
+  [data-variant="a"] #home { padding: 6px 0 54px; min-height: calc(100svh - var(--bar)) }
+  [data-variant="a"] #home .spread {
+    width: min(94%, 790px);
+    grid-template-columns: 53% 1fr;
+    gap: 4%;
+  }
+  [data-variant="a"] #home .enter-key { width: min(100%, max(260px, (100svh - 132px) * 1.333)) }
+  [data-variant="a"] #home .intro { text-align: left }
+  [data-variant="a"] #home .intro h1 { width: 125px; margin: 0 0 6px }
+  [data-variant="a"] #home .intro p { font-size: 16px; line-height: 1.65 }
+  [data-variant="a"] #home .hero-note { font-size: 13px; margin: 10px 0 0; padding-top: 8px; max-width: none }
+  [data-variant="a"] #home .down { bottom: 4px; display: flex; align-items: center; font-size: 13px }
+  [data-variant="a"] .overview #works .project { grid-template-columns: 48% 1fr; text-align: left; gap: 5% }
+  [data-variant="a"] .overview #works h3 { justify-content: start }
+  .page-heading { padding-block: 8px 22px }
+  .page-heading h1 { font-size: 30px; margin: 5px 0 9px }
+  .page-heading .sketch { width: 132px; top: auto; bottom: 30px }
+  .profile .page-heading .sketch { width: 150px; bottom: 23px }
+  .notebook #works { padding-block: 24px }
+}
+@media (orientation: landscape) and (max-height: 365px) and (min-width: 520px) {
+  [data-variant="a"] #home .intro h1 { width: 104px }
+  [data-variant="a"] #home .hero-note { font-size: 12px; margin-top: 6px; padding-top: 6px }
+  [data-variant="a"] #home .hero-now { max-width: 18em; text-wrap: balance }
+}

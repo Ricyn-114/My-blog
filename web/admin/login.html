@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ricyn 后台</title>
+  <link rel="icon" href="data:,">
+  <script>try { if (localStorage.getItem('my-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="stylesheet" href="../typography.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body class="login-page">
+  <header>
+    <a href="/"><i data-icon="back"></i>返回博客</a>
+    <button id="theme" aria-label="明暗切换"></button>
+  </header>
+  <main class="login-card">
+    <div class="cat"></div>
+    <h1>Ricyn 后台</h1>
+    <form id="login">
+      <label>用户名<input name="username" autocomplete="username" placeholder="请输入用户名" required></label>
+      <label for="password">密码</label>
+      <div class="password">
+        <input name="password" id="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        <button id="reveal" type="button" aria-label="显示密码"><i data-icon="eye"></i></button>
+      </div>
+      <output role="alert"></output>
+      <button class="primary">登录<i data-icon="next"></i></button>
+    </form>
+  </main>
+</body>
+</html>

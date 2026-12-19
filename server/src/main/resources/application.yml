@@ -1,0 +1,14 @@
+spring:
+  profiles:
+    default: dev
+  sql:
+    init:
+      mode: never
+  data:
+    redis:
+      repositories:
+        enabled: false
+blog:
+  web-dir: ${BLOG_WEB_DIR:../web}
+server:
+  address: 127.0.0.1

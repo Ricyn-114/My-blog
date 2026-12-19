@@ -1,0 +1,66 @@
+[data-variant="a"] .intro .intro-mobile { display: none }
+[data-variant="a"] .intro .intro-desktop { display: inline }
+
+[data-variant="a"] .intro p {
+  color: var(--text);
+  font-size: clamp(20px, 5.85cqi, 25px);
+  line-height: 1.94;
+  letter-spacing: .045em;
+}
+
+[data-variant="a"] .intro .greeting {
+  color: var(--ink);
+  font-size: 1.08em;
+  line-height: 1.9;
+}
+
+[data-variant="a"] .intro a {
+  display: inline-block;
+  position: relative;
+  color: var(--link);
+  line-height: 1.45;
+  border-radius: .12em;
+}
+
+/* 沿用导航的橙色笔锋，只让笔迹伸展，字和点击区域保持原位。 */
+[data-variant="a"] .intro a::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 -.04em;
+  height: .22em;
+  background: var(--accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6Q31-1 79 1.5Q81 2.1 76 2.3Q28 3.4 4 6.8Z'/%3E%3C/svg%3E") center / 100% 100%;
+  opacity: .76;
+  transform: scaleX(.9);
+  transform-origin: 18% center;
+}
+
+[data-variant="a"] .intro a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: scale(1.03, 1.32);
+}
+
+[data-variant="a"] .intro a:active {
+  color: var(--ink);
+}
+
+[data-variant="a"] .intro a:active::after {
+  transform: scale(.94, .8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="a"] .intro a::after {
+    transition: transform .2s cubic-bezier(.22,.75,.22,1), opacity .15s;
+  }
+  [data-variant="a"] .intro a:active::after { transition-duration: .07s }
+}
+
+@media (forced-colors: active) {
+  [data-variant="a"] .intro a { text-decoration: underline }
+  [data-variant="a"] .intro a::after { display: none }
+}
+
+@media (max-width: 940px) {
+  [data-variant="a"] .intro p { font-size: clamp(18px, 5.3vw, 23px) }
+}

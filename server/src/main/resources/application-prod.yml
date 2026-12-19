@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: ${BLOG_DB_URL}
+    username: ${BLOG_DB_USER}
+    password: ${BLOG_DB_PASS}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  data:
+    redis:
+      host: ${BLOG_REDIS_HOST:}
+      port: ${BLOG_REDIS_PORT:6379}
+      username: ${BLOG_REDIS_USER:}
+      password: ${BLOG_REDIS_PASS:}
+      timeout: 2s
+      connect-timeout: 2s
+blog:
+  redis-enabled: ${BLOG_REDIS_ENABLED:false}
+  admin-user: ${BLOG_ADMIN_USER}
+  admin-password: ${BLOG_ADMIN_PASSWORD}

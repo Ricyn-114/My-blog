@@ -1,2 +1,8 @@
 # 私人笔记，不提交
 notes/
+
+# 本地日志与敏感环境变量，不提交
+debug.log
+.env
+.env.*
+!.env.example

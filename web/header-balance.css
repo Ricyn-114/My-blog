@@ -1,0 +1,28 @@
+@media (min-width: 941px) and (hover: hover) and (pointer: fine) {
+  [data-variant="a"] .toolbar {
+    /* 跟随 .spread 的宽度上限，让矮宽窗口里的两端也贴近画面。 */
+    --spread-width: min(90%, 1420px, max(1060px, 152svh));
+    width: calc(var(--spread-width) * .92);
+    padding-top: clamp(8px, 1.4svh, 14px);
+  }
+
+  /* 两端热区等大，猫须和日月外缘留在热区内。 */
+  [data-variant="a"] .cat-logo,
+  [data-variant="a"] #theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+  }
+  [data-variant="a"] .cat-logo .cat {
+    width: 47px;
+    margin-bottom: 2px;
+  }
+  [data-variant="a"] #theme-toggle .theme-sky { width: 46px }
+
+  /* 三字标签展开后仍留在自己的格内，笔划继续跟随实际热区。 */
+  [data-variant="a"] [data-nav] {
+    --slot: clamp(102px, min(8vw, 13.5svh), 116px);
+  }
+  [data-variant="a"] [data-nav] a > svg.nav-art { width: 30px }
+}

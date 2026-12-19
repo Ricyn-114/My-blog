@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN" data-variant="a" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给桌面留一块空地 · Ricyn</title>
+  <script src="app.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="nav-design.css">
+  <link rel="stylesheet" href="cat-logo.css">
+  <script defer src="cat-logo.js"></script>
+  <link rel="stylesheet" href="theme-switch.css">
+  <link rel="stylesheet" href="header-balance.css">
+  <script defer src="theme-switch.js"></script>
+  <script defer src="nav-motion.js"></script>
+  <link rel="stylesheet" href="works-showcase.css">
+  <link rel="stylesheet" href="journal-polish.css">
+  <link rel="stylesheet" href="site-pages.css">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="atmosphere.css">
+  <link rel="stylesheet" href="paper-details.css">
+  <link rel="stylesheet" href="reader.css">
+  
+  <style>main{overflow-wrap:anywhere} pre{white-space:pre-wrap} blockquote{border-left:2px solid var(--accent);padding-left:1em;margin-inline:0} html:not([data-ready]) main{visibility:hidden}</style>
+  <script type="module" src="site.js"></script>
+</head>
+<body id="top">
+  <div class="air" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header>
+    <div class="toolbar">
+      <a class="cat-logo" href="/" aria-label="Ricyn 的博客首页">
+        <svg class="cat" viewBox="0 0 56 48" aria-hidden="true" fill="currentColor" stroke-linecap="round">
+          <g class="cat-ear">
+            <path d="M9 22Q7 2 11 3Q15 3 22 12L23 20Z"/>
+            <path d="M11 15Q10 6 12 7Q14 8 17 13Z" fill="var(--paper)" opacity=".18"/>
+          </g>
+          <g class="cat-ear">
+            <path d="M34 12Q43 2 46 3Q49 4 47 22L33 20Z"/>
+            <path d="M39 13Q43 8 45 7Q46 7 45 15Z" fill="var(--paper)" opacity=".18"/>
+          </g>
+          <path d="M9 22Q12 14 22 12Q27 11 34 12Q44 14 47 22C55 40 39 42 28 42S2 39 9 22Z"/>
+          <path d="M11 28 2 26M11 32l-9 2m43-6 9-2m-10 6 10 3" stroke="currentColor" stroke-width="2"/>
+          <g class="cat-gaze">
+            <g class="cat-eyes" fill="var(--paper)">
+              <ellipse cx="19" cy="25" rx="2" ry="3.3"/>
+              <ellipse cx="36" cy="25" rx="2" ry="3.3"/>
+            </g>
+          </g>
+          <path d="M25 31q1 2 3 0 1 2 3 0" fill="none" stroke="var(--paper)" stroke-width="1.4"/>
+          <path d="M16 40Q28 44 40 40" stroke="var(--accent)" stroke-width="3" fill="none"/>
+          <circle cx="30" cy="43" r="3.3" fill="#efb349"/>
+          <path d="M28.2 42.4q.3-1 1.5-1.2" fill="none" stroke="#fff2bc" stroke-width="1.1"/>
+          <path d="M30 44v2" stroke="#99561c" stroke-width="1.2"/>
+        </svg>
+      </a>
+      <nav data-nav aria-label="主导航">
+        <a href="/">
+          <svg class="nav-art" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="wash" d="M5 14 15 5l11 9 .4 12-21 .8Z"/>
+            <path d="m5.6 13.5.1 11.2q0 2.4 2.4 2.3l16-.4q2.4 0 2.4-2.4l-.4-10.5M21 9V5.8l4.2-.2.2 7"/>
+            <path class="detail" d="M12.2 26.8v-6.2c0-5.6 7-5.9 7.4-.4l.2 6.3"/>
+            <circle cx="15.8" cy="11.8" r="1.5" fill="currentColor" stroke="none"/>
+            <path stroke-width="2.45" d="M2.2 15.7Q7.8 10.9 14 4.9q1.5-1.5 3.1-.1l12.5 10.6"/>
+          </svg>
+          <span>首页</span>
+        </a>
+        <a href="posts.html" aria-current="page">
+          <svg class="nav-art" viewBox="0 0 32 32" aria-hidden="true">
+            <g transform="rotate(-7 16 16)">
+              <path class="wash" d="M6 24V7q0-3 3-3h15v18H9q-2 0-3 2Z"/>
+              <path d="M5.8 25V7.7q0-3.6 3.7-3.6L24 4q1.6 0 1.5 1.6l-.3 16.2-15.7.1c-4.9 0-5 5.8-.1 5.8h16.2M23.8 22v5.5"/>
+              <path class="detail" d="M19 4v8.5l2.4-1.7 2 1.8V4Z"/>
+              <path d="M9.9 4.3 9.6 21.6M13.4 11h2.4m-2.5 4.1q3.5-.2 6.2 0" stroke-width="1.55"/>
+            </g>
+          </svg>
+          <span>文章</span>
+        </a>
+        <a href="works.html">
+          <svg class="nav-art" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="wash" d="M3 15h26v8q0 3-3 3H6q-3 0-3-3Z"/>
+            <path d="M11.6 8.5V6.8q0-2.5 2.6-2.6h3.9q2.5 0 2.5 2.5v1.6M3.8 15l.6 8.4q.2 3.1 3.3 3l16.8-.3q3 0 3.3-3l.5-8.3"/>
+            <path d="M13.5 18Q7.2 17.5 3 15l-.1-3.2q-.1-3.1 3.4-3.1l19.4-.3q3.4 0 3.5 3.1l-.1 3.2q-4 2.5-10.6 3.2"/>
+            <path class="detail" d="M13.6 15.5h4.9v4.1a2.45 2.45 0 0 1-4.9 0Z"/>
+          </svg>
+          <span>作品集</span>
+        </a>
+        <a href="about.html">
+          <svg class="nav-art" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="wash" d="M4 29q1-7 12-7t12 7Z"/>
+            <path d="M4.4 28.7q.6-5.9 8.4-6.8m6.8-.1q7 1 8 6.8"/>
+            <path class="detail" d="M11.1 21q5 1.3 10-.3l.7 2.7q-5.2 3-11.4.4Z"/>
+            <path d="M7.3 11c-.3 6.1 3.3 10.3 9 10.3S25.1 17 24.7 11M12.5 13.7v1.1m6.7-1.3v1.1"/>
+            <path d="M5.5 11.3c.4-4.6 4.2-7.9 10.2-7.9S25.8 6.2 26.2 11M2.8 12q9.3-2.7 26.2-.9M15.5 3.4l.1-1.7"/>
+          </svg>
+          <span>关于我</span>
+        </a>
+      </nav>
+      <button type="button" id="theme-toggle" aria-label="切换到深色主题" aria-pressed="false">
+        <svg class="theme-sky" viewBox="0 0 44 44" aria-hidden="true">
+          <g class="sky-orbit">
+            <g class="sky-rays">
+              <path d="M21.6 8.5 22 11m10.6 10.7 3.4-.1M22.3 32.8l-.3 3.1M8 22.4l3.1-.3"/>
+              <path d="m29.5 14 2-2.4m-1.6 18 2.1 1.9m-17.4-1.6-2.3 2.2m-.6-19.7 2.6 2.1"/>
+            </g>
+            <g class="sky-disc">
+              <path class="sky-phase" d="M19.2 10.45C13.7 11.6 10.1 16.2 10.3 22.5C10.5 29.3 15.6 33.9 22.4 33.65C27.9 33.45 32.5 29.7 33.55 24.3C34.36 20.36 32.9 16.28 30.12 13.51C27.19 10.59 23.2 9.54 19.2 10.45Z"/>
+              <path class="sky-glint" d="M13.8 22.9q.6 4.1 4.4 5.8m3 1 1 .1"/>
+            </g>
+            <g class="sky-stars" stroke="none">
+              <path d="M27.7 7.6q.9 5.3 5.1 5.8-4.5.8-5.2 5.5-.7-4.5-5-5.5 4.3-.9 5.1-5.8"/>
+              <path d="M35 15.3q.5 3 3 3.4-2.6.4-3 3.4-.5-2.9-3-3.4 2.6-.5 3-3.4"/>
+              <circle cx="24" cy="19.8" r="1.1"/>
+            </g>
+          </g>
+          <g class="sky-cat">
+            <path d="M4 38q11 .4 25-1.2m3.6-.4 3.7-.3" stroke-width="1.6"/>
+            <g class="sky-ears">
+              <path class="sky-fur" d="M6.8 37.5q-3-2.2-1.3-6.2l-.3-5q0-1.4 1.1-.7l3.6 2.6q2.2-.6 4.5-.1l3.3-2.9q1-.8 1.1.5l.2 5.2q2 3.5-.9 6.3Z"/>
+              <path class="sky-eyes" d="M10.3 32.3v1.2m5-1.4v1.2"/>
+            </g>
+          </g>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 14.7A9.2 9.2 0 0 1 9.3 3.1a9.2 9.2 0 1 0 11.6 11.6Z"/>
+          <path d="M17.1 1q.7 4.7 4.8 5.3-4.2.7-4.8 5.1-.6-4.3-4.8-5.1Q16.5 5.6 17.1 1" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2 2m11.4 11.4 2 2m-15.4 0 2-2M17.7 6.3l2-2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="journal reader">
+    <aside class="contents" aria-label="文章导航">
+      <a class="all-essays" href="posts.html#post-desktop"><span aria-hidden="true">←</span> 全部文章</a>
+      <details open>
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 21V4q0-1 1-1h10q1 0 1 1v17l-6-4Z"/>
+            <path d="M10 7h4" class="accent"/>
+          </svg>
+          本文目录
+          <span class="percent" aria-hidden="true"></span>
+        </summary>
+        <div class="chapters" role="navigation" aria-label="章节"></div>
+      </details>
+    </aside>
+    <progress class="reading-progress" aria-label="阅读进度" value="0" max="100"></progress>
+    <article class="essay" aria-labelledby="essay-name">
+      <div class="essay-heading">
+        <div>
+          <div class="byline"><time datetime="2026-12-18">2026.12.18</time><span>随笔</span><span>Ricyn</span></div>
+          <h1 id="essay-name">给桌面留一块空地</h1>
+        </div>
+        <svg class="sketch" viewBox="0 0 180 100" aria-hidden="true">
+          <circle cx="114" cy="33" r="13" class="sun-ink"/>
+          <path class="pale" d="M8 71l27-16 10 4 16-10 8 3 21-18 13 11 8-3 20 14 15-6 17 12M85 44l5-10 3 8 5-1"/>
+          <path d="M4 82q20-7 37-20l18 5 22-14 15 7 28-8 9 3 20-6 22 12M11 87l47-1m10 0 27-.5m9 0 67-.5"/>
+          <path class="pale" d="M30 77q26 1 45-8 28-11 48-4l28-3M46 81l31-.4m6 0 17-.3M134 29h28m-23 5h13"/>
+          <path d="M69 27q6-1 8 4 2-6 8-7M50 39q4 0 5 3 1-4 5-5"/>
+          <g transform="translate(110 50) rotate(-6)">
+            <path class="paper" d="M2 33V5q0-3 3-3h11l5 6h20q3 0 3 3v21Z"/>
+            <path class="wash" d="M2 33 6 15q.4-2 3-2h37q3 0 2 3l-4 17q0 2-3 2L5 36q-4 0-3-3Z"/>
+            <path d="M11 19h13" class="pale"/>
+          </g>
+        </svg>
+      </div>
+      <div class="prose"></div>
+      <div class="end-mark" aria-hidden="true">
+        <svg viewBox="0 0 54 33">
+          <path d="M3 31q27-1 48 0M15 30q-4-4-2-12l-1-10 9 6q5-2 12 0l9-7-1 12q2 7-2 11M19 22l4 .1m8 .1h4m-11 3q1 2 3 0 2 2 3 0"/>
+          <path class="accent" d="M5 20l4 1m-5 5 5-1m36-4 4-1m-4 5 5 1"/>
+        </svg>
+      </div>
+      <div class="afterword"></div>
+    </article>
+    <footer>
+      <span>© Ricyn</span>
+      <a href="#top">回到顶部 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </main>
+</body>
+</html>

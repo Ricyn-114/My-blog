@@ -1,0 +1,14 @@
+.cat-logo {
+  justify-self: start;
+  border-radius: 40%;
+}
+
+.cat-logo .cat { pointer-events: none }
+.cat-logo .cat-ear { transform-origin: 15px 18px }
+.cat-logo .cat-ear + .cat-ear { transform-origin: 41px 18px }
+.cat-logo .cat-eyes { transform-origin: 27.5px 25px }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat-logo .cat-gaze { transition: transform 310ms ease-out }
+  .cat-logo .cat-gaze.is-looking { transition-duration: 175ms }
+}
