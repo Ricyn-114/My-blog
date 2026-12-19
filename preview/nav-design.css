@@ -1,0 +1,197 @@
+/* 原版图标和文字留给窄屏与触屏。两个桌面稿都只动链接内部，热区不动。 */
+[data-nav] :is(.nav-art, .nav-marker, .nav-ticket) { display: none }
+
+@media (min-width: 941px) and (hover: hover) and (pointer: fine) {
+  [data-nav] {
+    --glide: cubic-bezier(.22,.75,.22,1);
+    --spring: cubic-bezier(.25,1.55,.45,1);
+    position: relative;
+    gap: 0;
+  }
+  [data-nav] > a {
+    width: var(--slot);
+    height: 52px;
+    border-radius: 10px;
+    transition: color .18s;
+  }
+  [data-nav] > a:is([aria-current], :hover, :focus-visible, :active) {
+    transform: none;
+    background: none;
+    color: var(--link);
+  }
+  [data-nav] > a:focus-visible { outline-offset: 1px }
+  [data-nav] a > svg:first-child { display: none }
+  [data-nav] a > svg.nav-art {
+    display: block;
+    width: 29px;
+    transition: transform .28s var(--glide), scale .3s var(--spring);
+  }
+  [data-nav] a:is([data-pressed], :active) > svg.nav-art {
+    scale: .86;
+    transition-duration: .09s, .085s;
+    transition-timing-function: ease-out;
+  }
+  [data-nav][data-ready] > .nav-marker {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    transform: translateX(calc(var(--mark-x) - 50%));
+    transition: transform .35s var(--glide);
+  }
+
+  /* A · 旅行手帐。半个「间隔 + 字宽」的位移让整组在原来的格内居中。 */
+  [data-variant="a"] [data-nav] { --slot: clamp(102px, 7.3vw, 110px) }
+  [data-variant="a"] [data-nav] a { --shift: 22px }
+  [data-variant="a"] [data-nav] a:is([href="#works"], [href="#about"]) { --shift: 31px }
+  [data-variant="a"] .nav-art .wash {
+    fill: currentColor;
+    fill-opacity: .075;
+    stroke: none;
+    transition: fill-opacity .2s;
+  }
+  [data-variant="a"] .nav-art .detail {
+    fill: var(--accent);
+    stroke-width: 1.55;
+  }
+  [data-variant="a"] a:is(:hover, :focus-visible, [aria-current]) .wash { fill-opacity: .15 }
+  [data-variant="a"] [data-nav] a:is(:hover, :focus-visible) .nav-art {
+    transform: translateX(calc(-1 * var(--shift))) rotate(-5deg);
+  }
+  [data-variant="a"] [data-nav] a span {
+    top: auto;
+    left: 50%;
+    padding: 0;
+    font: bold 17px/1.5 var(--script);
+    letter-spacing: 1px;
+    background: none;
+    color: inherit;
+    transform: translateX(calc(17px - var(--shift)));
+    clip-path: inset(0 0 0 calc(var(--shift) + 5px));
+    transition: transform .16s, opacity .1s, clip-path .14s var(--glide);
+  }
+  [data-variant="a"] [data-nav] a:is(:hover, :focus-visible) span {
+    transform: translateX(calc(22px - var(--shift)));
+    clip-path: inset(0);
+    transition: transform .22s var(--glide) .04s, opacity .16s .05s, clip-path .22s var(--glide) .03s;
+  }
+  [data-variant="a"] [data-nav] a:is(:active, [data-pressed]) span { scale: .95 }
+  [data-variant="a"] .nav-marker {
+    width: var(--mark-width);
+    bottom: 1px;
+  }
+  [data-variant="a"] .nav-marker::before {
+    content: "";
+    display: block;
+    width: 37px;
+    height: 7px;
+    margin: auto;
+    background: var(--accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6Q31-1 79 1.5Q81 2.1 76 2.3Q28 3.4 4 6.8Z'/%3E%3C/svg%3E") center / 100% 100%;
+    transition: width .26s var(--glide);
+  }
+  [data-variant="a"] [data-nav]:has(> a[aria-current]:is(:hover,:focus-visible)) .nav-marker::before {
+    width: 78%;
+  }
+
+  /* B · 沿海线。图标与站点固定，实心标跟随阅读位置，车票单独跟随指针或焦点。 */
+  [data-variant="b"] [data-nav] {
+    --slot: clamp(78px, 6.5vw, 100px);
+    --track: color-mix(in srgb, var(--ink) 32%, var(--paper));
+    --lamp: #ffb452;
+  }
+  [data-variant="b"] [data-nav] a .nav-art {
+    fill: currentColor;
+    stroke: none;
+    transform: translateY(-5px);
+  }
+  [data-variant="b"] .nav-art .cut { fill: var(--paper) }
+  [data-variant="b"] .nav-art .signal { fill: var(--lamp) }
+  [data-variant="b"][data-theme="dark"] [data-nav] { --lamp: #db622d }
+  [data-variant="b"] [data-nav] a:is(:hover, :focus-visible) .nav-art {
+    transform: translateY(-5px) scale(1.1);
+  }
+  [data-variant="b"] [data-nav] a:is([data-pressed], :active) .nav-art {
+    transform: translateY(-3px);
+  }
+  [data-variant="b"] [data-nav]::before {
+    content: "";
+    position: absolute;
+    inset: auto 12.5% 5px;
+    height: 2px;
+    background: var(--track);
+  }
+  [data-variant="b"] [data-nav] a::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    border: 2px solid color-mix(in srgb, var(--ink) 53%, var(--paper));
+    border-radius: 50%;
+    background: var(--paper);
+    transition: border-color .18s;
+  }
+  [data-variant="b"] [data-nav] a:is(:hover,:focus-visible)::after { border-color: currentColor }
+  [data-variant="b"] .nav-marker {
+    z-index: 1;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    background: var(--accent);
+    border: 2px solid var(--link);
+    border-radius: 50%;
+  }
+
+  /* 文字仍由 a 内原有的 span 提供给读屏。共享一张票，首次出现时就地淡入。 */
+  [data-variant="b"] [data-nav][data-ticket] a span {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    transition: none;
+  }
+  [data-nav] .nav-ticket {
+    display: grid;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    padding-top: 10px;
+    width: 80px;
+    pointer-events: none;
+    transform: translateX(calc(var(--stop) * var(--slot) - 50%));
+    opacity: 0;
+    transition: opacity .12s;
+  }
+  [data-nav] .nav-ticket[data-show] { opacity: 1; pointer-events: auto }
+  [data-nav] .nav-ticket[data-moving] { transition: transform .24s var(--glide), opacity .12s }
+  .nav-ticket::before, .nav-ticket span {
+    grid-area: 1 / 1;
+    place-self: center;
+    transform: translateY(-5px);
+    transition: transform .2s var(--glide), opacity .1s, width .2s var(--glide);
+  }
+  .nav-ticket::before {
+    content: "";
+    width: 64px;
+    height: 32px;
+    background: var(--ink);
+    border-radius: 5px;
+    mask: radial-gradient(circle at 0 50%, transparent 3px, black 3.7px) left / 51% 100% no-repeat,
+          radial-gradient(circle at 100% 50%, transparent 3px, black 3.7px) right / 51% 100% no-repeat;
+  }
+  .nav-ticket[data-long]::before { width: 80px }
+  .nav-ticket span {
+    z-index: 1;
+    opacity: 0;
+    color: var(--paper);
+    font: 500 14px/1.4 "PingFang SC", "Microsoft YaHei", sans-serif;
+    letter-spacing: 1px;
+  }
+  .nav-ticket[data-show]::before, .nav-ticket[data-show] span[data-label] {
+    opacity: 1;
+    transform: none;
+  }
+  .nav-ticket[data-moving] span[data-label] { transition-delay: .06s }
+}

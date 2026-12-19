@@ -1,0 +1,87 @@
+[data-variant="a"] #home {
+  min-height: min(calc(99svh - var(--bar)), 860px);
+  padding-block: 20px 96px;
+}
+
+/* 线稿画幅右边已有约一成透明留白。 */
+[data-variant="a"] #home .spread {
+  width: min(92%, 1430px, max(900px, 150svh));
+  grid-template-columns: 62% 1fr;
+  column-gap: 2%;
+}
+
+[data-variant="a"] #home .intro { padding-bottom: 0 }
+
+[data-variant="a"] #home .hero-note {
+  display: block;
+  width: fit-content;
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px dashed color-mix(in srgb, var(--quiet) 48%, transparent);
+  font: clamp(15px, 4cqi, 18px)/1.6 var(--script);
+  color: var(--text);
+}
+
+[data-variant="a"] #home .hero-now {
+  display: flex;
+  gap: .75em;
+  align-items: center;
+}
+
+[data-variant="a"] #home .hero-now::before {
+  content: "";
+  flex: none;
+  width: .44em;
+  height: .44em;
+  margin-left: .2em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 .2em color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+[data-variant="a"] #home .down {
+  bottom: clamp(14px, 2.5svh, 28px);
+  width: max-content;
+  height: auto;
+  padding: 6px 12px;
+  border-radius: .5em;
+  font: 16px/1.5 var(--script);
+  letter-spacing: .12em;
+  transform: none;
+}
+
+[data-variant="a"] #home .down span { display: block }
+[data-variant="a"] #home .down svg { width: 22px; height: 22px }
+[data-variant="a"] #home .down:is(:hover, :focus-visible) { color: var(--link) }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="a"] #home .down svg { animation: hero-nudge 3.2s ease-in-out infinite }
+}
+
+@keyframes hero-nudge {
+  0%, 60%, 100% { transform: translateY(0) }
+  80% { transform: translateY(4px) }
+}
+
+@media (max-width: 940px) {
+  [data-variant="a"] #home {
+    min-height: calc(100svh - var(--bar));
+    padding-block: 12px 92px;
+  }
+
+  [data-variant="a"] #home .spread {
+    width: min(96%, 650px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(12px, 2.4svh, 28px);
+  }
+
+  [data-variant="a"] #home .hero-note {
+    max-width: 92%;
+    margin: 1rem auto 0;
+    padding-top: .85rem;
+    font-size: clamp(15px, 4vw, 17px);
+    text-wrap: balance;
+  }
+
+  [data-variant="a"] #home .down { bottom: 12px }
+}

@@ -1,0 +1,88 @@
+/* 仅在 A 版加载。共享样式中的旧字体变量也转到正文栈。 */
+:root {
+  --font-sans: "Noto Sans SC", "PingFang SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-num: "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  --script: var(--font-sans);
+  --reading-size: 16px;
+  --caption-size: 15px;
+}
+
+@media (max-width: 620px) {
+  :root {
+    --reading-size: 15px;
+    --caption-size: 14px;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button { font-family: var(--font-sans) }
+
+/* 开场和标题 */
+[data-variant="a"] .intro p {
+  font: 400 clamp(18px, 5cqi, 22px)/1.9 var(--font-serif);
+  letter-spacing: .035em;
+}
+
+.page-heading h1 {
+  font: 600 clamp(30px, 4.2vw, 40px)/1.45 var(--font-serif);
+  letter-spacing: .04em;
+}
+
+h2, .note h2 {
+  font: 600 clamp(26px, 3vw, 28px)/1.4 var(--font-serif);
+  letter-spacing: .04em;
+}
+
+[data-variant="a"] #works :is(h3, .project-name) {
+  font: 600 clamp(30px, 4vw, 32px)/1.3 var(--font-serif);
+  letter-spacing: .015em;
+}
+
+.entry-title {
+  font: 600 clamp(20px, 2.5vw, 21px)/1.5 var(--font-serif);
+  letter-spacing: .025em;
+}
+
+/* 正文和辅助信息 */
+.notebook, #posts article {
+  font: 400 var(--reading-size)/1.9 var(--font-sans);
+  letter-spacing: .015em;
+}
+
+[data-variant="a"] #works p:not(.desk-features), #about p, #about dl {
+  font: 400 clamp(15.5px, 2vw, 16px)/1.85 var(--font-sans);
+  letter-spacing: .015em;
+}
+
+.entry .excerpt, #posts details:not([open]) .excerpt,
+.page-heading p, .postscript, .note dl,
+[data-variant="a"] #works small, [data-variant="a"] #works .desk-features,
+[data-variant="a"] #home .hero-note {
+  font: 400 var(--caption-size)/1.75 var(--font-sans);
+  letter-spacing: .015em;
+}
+
+.note dt { font-weight: 500 }
+
+#posts time {
+  font: 400 14px/1.5 var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+}
+
+/* 导航、按钮和页脚 */
+[data-variant="a"] [data-nav] a span, .paper-button {
+  font: 500 var(--caption-size)/1.5 var(--font-sans);
+  letter-spacing: .035em;
+}
+
+.section-rail[data-ready], .page-heading a, .journal footer,
+[data-variant="a"] #home .down {
+  font: 400 14px/1.6 var(--font-sans);
+}

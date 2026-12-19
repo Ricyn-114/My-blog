@@ -1,0 +1,13 @@
+/* 两端透出原底色，接上页头与作品区，沿用页面已有的纸纹。 */
+[data-variant="a"] #home {
+  background: linear-gradient(
+    transparent, #f9f7f1 17%, #f8f6ef 58%, #faf7ef 82%, transparent
+  );
+}
+
+[data-variant="a"][data-theme="dark"] #home {
+  background: linear-gradient(
+    transparent, #0e192f 14%, #162944 36%, #1b304b 43%,
+    #15263c 56%, #0e1a2b 82%, transparent
+  );
+}

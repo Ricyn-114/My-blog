@@ -1,0 +1,24 @@
+[data-variant="a"] #home .coast,
+[data-variant="a"] #works .desk {
+  display: none;
+  background-image: none;
+  mask-image: none;
+}
+[data-variant="a"] #home .coast::before,
+[data-variant="a"] #home .coast::after { content: none }
+
+[data-variant="a"] #home .enter-key {
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: center / contain no-repeat url("enter-key.svg");
+}
+[data-variant="a"][data-theme="dark"] #home .enter-key {
+  background-image: url("enter-key.svg#dark");
+}
+
+@media (max-width: 940px) {
+  [data-variant="a"] #home .enter-key {
+    width: min(100%, clamp(240px, min(56svh, 100svh - 400px), 620px));
+    justify-self: center;
+  }
+}

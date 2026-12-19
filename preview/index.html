@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ricyn 的个人博客</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="toolbar">
+      <svg class="cat" viewBox="0 0 56 48" aria-hidden="true">
+        <path fill="currentColor" d="M9 22Q7 2 11 3Q15 3 22 12Q27 11 34 12Q43 2 46 3Q49 4 47 22C55 40 39 42 28 42S2 39 9 22"/>
+        <path d="M11 28 2 26M11 32l-9 2m43-6 9-2m-10 6 10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <g fill="var(--paper)"><ellipse cx="19" cy="25" rx="2" ry="3.3"/><ellipse cx="36" cy="25" rx="2" ry="3.3"/></g>
+        <path d="M25 31q1 2 3 0 1 2 3 0" fill="none" stroke="var(--paper)" stroke-linecap="round" stroke-width="1.4"/>
+        <path d="M16 40Q28 44 40 40" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="30" cy="43" r="3.3" fill="#efb349"/>
+      </svg>
+      <nav data-nav aria-label="主导航">
+        <a href="#home" aria-current="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 8.4-7.5q1.6-1.4 3.2 0L22 11M4.5 9.4V19q0 2 2 2h3.2v-5a2.3 2.3 0 0 1 4.6 0v5h3.2q2 0 2-2V9.4"/></svg>
+          <span>首页</span>
+        </a>
+        <a href="#posts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4.6v14Q8 17 12 20q4-3 10-1.4v-14Q16 3 12 6v14M5.5 9q1.5-.3 3 .3M15.5 9.3q1.5-.6 3-.3"/></svg>
+          <span>文章</span>
+        </a>
+        <a href="#works">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Zm0-7h20"/></svg>
+          <span>作品集</span>
+        </a>
+        <a href="#about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.2" r="4.3"/><path d="M4 21q.5-6.8 8-6.8t8 6.8"/></svg>
+          <span>关于我</span>
+        </a>
+      </nav>
+      <button type="button" id="theme-toggle" aria-label="切换到深色主题" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 14.7A9.2 9.2 0 0 1 9.3 3.1a9.2 9.2 0 1 0 11.6 11.6Z"/>
+          <path d="M17.1 1q.7 4.7 4.8 5.3-4.2.7-4.8 5.1-.6-4.3-4.8-5.1Q16.5 5.6 17.1 1" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2 2m11.4 11.4 2 2m-15.4 0 2-2M17.7 6.3l2-2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" aria-label="首页">
+      <div class="spread">
+        <div class="coast" role="img" aria-label="沿海列车上，短发旅人和黑猫并肩望向窗外的海"></div>
+        <div class="intro">
+          <h1>
+            <span>Ricyn</span>
+            <svg viewBox="0 0 263 111" aria-hidden="true" class="autograph">
+              <path class="flourish" d="M9 94Q94 74 210 83Q87 80 17 99Z"/>
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke-width="5.8" d="M42 21Q32 43 20 77M9 40C13 21 79-2 80 17 81 30 47 47 30 48 41 44 57 73 74 78"/>
+                <path stroke-width="5.2" d="M84 41C71 67 73 75 97 53M121 42C126 29 103 37 97 55 92 73 114 66 135 42M137 37C125 64 132 75 158 35 149 75 131 114 119 101 106 87 166 60 179 34L169 62C177 47 205 12 198 42 188 79 217 52 226 43"/>
+                <path stroke-width="7" d="m90 27 1-2"/>
+              </g>
+              <path class="spark" d="M224 25Q222 17 224 8Q228 3 229 9L226 25ZM233 29Q238 18 246 11Q253 9 250 15L235 31ZM240 37Q256 29 258 33Q261 37 241 40Z"/>
+            </svg>
+          </h1>
+          <p>你好呀，我是 Ricyn。<br>喜欢捣鼓小工具，偶尔写点随笔。<br>这里收着我的作品和日常。</p>
+        </div>
+      </div>
+      <a href="#works" class="down" aria-label="往下看作品">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m4 10 10 8 10-8"/></svg>
+      </a>
+    </section>
+
+    <div class="journal">
+      <section id="works">
+        <h2>作品集</h2>
+        <div class="project">
+          <div class="desk" role="img" aria-label="黑猫在电脑旁睡着了"></div>
+          <div>
+            <h3>DeskHub <small>开发中</small></h3>
+            <p>给自己做的 Windows 工作台。把常用的网站和文件夹放在一起，顺手还能看一眼天气。</p>
+          </div>
+        </div>
+      </section>
+      <section id="posts">
+        <h2>文章</h2>
+        <details>
+          <summary><time datetime="2026-12-18">2026.12.18</time>给桌面留一块空地</summary>
+          <article>
+            <p>桌面有一种很奇怪的吸引力。下载时还想着「先放这儿，一会儿就挪走」，回过神来，壁纸上的山顶已经站满了文件夹。</p>
+            <p>要是把它们一股脑儿塞进一个叫「整理」的文件夹呢？山是露出来了，找一张昨天的截图却像在考古。</p>
+            <p>也许留一块空地就够了。每天用的东西排在左边，今天要用的放在右边，中间那块，留给山。</p>
+          </article>
+        </details>
+        <details>
+          <summary><time datetime="2026-09-05">2026.09.05</time>靠窗的位置</summary>
+          <article>
+            <p>坐车靠窗有个小小的好处，可以同时看见好几个速度的世界。</p>
+            <p>草叶刷地一下就过去了，远处的房子慢悠悠地往后退。再远一点的云就很厉害，车开了半天，还在原地。</p>
+            <p>要看海的话，希望窗边坐的是一只猫。这样就能顺便看看，猫会盯着哪一个世界。</p>
+          </article>
+        </details>
+      </section>
+      <section id="about">
+        <h2>关于我</h2>
+        <p>我是 Ricyn，在学 Java，也喜欢琢磨界面和动效。<br>从每天用得上的小东西开始，试着把想法做出来。</p>
+      </section>
+      <footer>
+        <span>© Ricyn</span>
+        <a href="#home">回到顶部 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
