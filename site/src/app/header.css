@@ -1,0 +1,120 @@
+:where(body) > header {
+  --petal:#ffcfde; --hover:#fff2; color:#fffafb;
+  position:fixed; z-index:5; inset:0 0 auto;
+  height:74px; padding-inline:var(--gutter);
+  display:flex; justify-content:flex-end; align-items:center; pointer-events:none;
+  background:linear-gradient(#18243d73,transparent);
+  transition:translate .22s ease, color .25s;
+}
+header[data-away]:not(:has(dialog[open])) { translate:0 -110% }
+header.reading {
+  --petal:var(--accent); --hover:#bc5d7616; color:var(--ink);
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 68%,transparent);
+  backdrop-filter:blur(14px);
+}
+[data-theme=dark] header.reading { --hover:#fff1 }
+:where(body) > header > * { pointer-events:auto }
+.home-wordmark { display:none }
+@media (min-width:761px) {
+  .home-wordmark {
+    display:flex; align-items:center; margin-right:auto; height:44px;
+    font:700 32px/1 var(--signature); letter-spacing:-.065em;
+    text-shadow:0 1px 4px #26133588,0 3px 12px #26133577;
+    transition:color .32s,text-shadow .32s,transform .38s ease; transform-origin:left;
+  }
+  :is(.compact,.reading) .home-wordmark { transform:scale(.9) }
+  .reading .home-wordmark { color:var(--ink); text-shadow:0 1px 6px var(--paper) }
+}
+:where(body) > header button { display:grid; place-items:center; width:44px; height:44px; border-radius:50% }
+:where(body) > header:has([popover]:popover-open) { translate:0 }
+:where(body) > header button { transition:background-color .2s,box-shadow .2s }
+.tools .theme-button { filter:drop-shadow(0 1px 3px #19203e9e) }
+.reading .theme-button { filter:none }
+.main-nav {
+  position:absolute; left:50%; transform:translateX(-50%);
+  width:398px; height:44px; padding:0 10px;
+  display:grid; grid-template-columns:repeat(3,1fr) 1.12fr;
+}
+.main-nav a {
+  display:grid; place-items:center; position:relative; letter-spacing:.08em; font-size:16px;
+  text-shadow:0 1px 4px #1624409c;
+  transition:translate .2s;
+}
+.reading .main-nav a { text-shadow:none }
+.main-nav [aria-current] { font-weight:600 }
+.reading .main-nav [aria-current] { color:var(--accent) }
+.main-nav a::after {
+  content:""; width:21px; height:2px; border-radius:2px; position:absolute;
+  top:calc(50% + 13px); background:var(--petal);
+  transform:scaleX(0); transition:transform .26s;
+}
+.main-nav a[aria-current]::after,.main-nav a:focus-visible::after { transform:scaleX(1) }
+.tools { display:flex; align-items:center; position:relative }
+html[data-theme=dark] .moon,html:not([data-theme=dark]) .sun,button.hamburger { display:none }
+dialog {
+  --petal:#e48da6; color:var(--ink); background:var(--panel); margin:0;
+  padding:0; border:0; border-radius:18px; box-shadow:0 12px 36px #20173035;
+  max-width:none; overscroll-behavior:contain;
+}
+dialog[open] { animation:sheet-in .22s ease-out }
+dialog::backdrop { background:#110e235c }
+@keyframes sheet-in { from { opacity:0; transform:translateY(-7px) } }
+html:has(dialog[open]) { overflow:hidden }
+@media (hover:hover) {
+  .main-nav a:hover { translate:0 -1px }
+  .main-nav a:hover::after { transform:scaleX(1) }
+  .tools > button:hover { background:var(--hover) }
+  dialog button:hover { background-color:color-mix(in srgb,var(--ink) 6%,transparent) }
+}
+@media (max-width:760px) {
+  :where(body) > header { height:72px }
+  .main-nav { display:none }
+  button.hamburger { display:grid }
+  .tools { width:100px; justify-content:space-evenly; gap:6px }
+  .tools::after { content:""; position:absolute; left:50%; width:1px; height:20px; background:currentColor; opacity:.5 }
+  .mobile-sheet {
+    position:fixed; inset:14px var(--gutter) auto; background:none; box-shadow:none; width:auto;
+    overflow:visible; max-height:none;
+  }
+  .mobile-sheet > button { margin:0 3px 16px auto; color:#fff; background:#40354f }
+  [data-theme=dark] .mobile-sheet > button { background:#191d36 }
+  .mobile-nav {
+    padding:10px 20px; border-radius:22px; background:var(--panel); box-shadow:0 8px 26px #1a102933;
+    max-height:calc(100dvh - 90px); overflow:auto;
+  }
+  .mobile-nav a { display:flex; height:56px; align-items:center; justify-content:space-between;
+    padding-inline:6px; font:600 18px var(--serif); letter-spacing:.06em }
+  .mobile-nav a + a { border-top:1px solid var(--line) }
+  .mobile-nav [aria-current] { color:var(--accent) }
+}
+.theme-button svg { transition:transform .32s ease }
+@media (hover:hover) {
+  .theme-button:hover .sun { transform:rotate(30deg) }
+  .theme-button:hover .moon { transform:rotate(-14deg) }
+}
+
+/* The two soft edges move together, briefly exposing a veil of light between the palettes. */
+.theme-change::view-transition { background:#dfdcf6; pointer-events:none }
+.theme-change::view-transition-group(root) { animation:none }
+.theme-change::view-transition-old(root),.theme-change::view-transition-new(root) {
+  mix-blend-mode:normal;
+  mask-repeat:no-repeat;
+  animation:mist-in 1.12s cubic-bezier(.42,.05,.53,.98) both;
+}
+.theme-change::view-transition-old(root) {
+  mask-image:linear-gradient(black,black),url("/mist.svg");
+  mask-composite:exclude;
+  animation-name:mist-out; animation-duration:1.02s;
+}
+.theme-change::view-transition-new(root) { mask-image:url("/mist.svg") }
+@keyframes mist-in {
+  from { mask-size:1px 1px; mask-position:var(--mist-x) var(--mist-y) }
+  to { mask-size:var(--mist-size) var(--mist-size);
+    mask-position:calc(var(--mist-x) - var(--mist-size)/2) calc(var(--mist-y) - var(--mist-size)/2) }
+}
+@keyframes mist-out {
+  from { mask-size:100% 100%,1px 1px; mask-position:0 0,var(--mist-x) var(--mist-y) }
+  to { mask-size:100% 100%,var(--mist-size) var(--mist-size);
+    mask-position:0 0,calc(var(--mist-x) - var(--mist-size)/2) calc(var(--mist-y) - var(--mist-size)/2) }
+}

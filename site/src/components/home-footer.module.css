@@ -1,0 +1,20 @@
+.footer { position:relative; isolation:isolate; padding:88px 0 32px; color:var(--muted) }
+.wave {
+  position:absolute; inset:0; width:100%; height:100%; z-index:-1;
+  fill:var(--petal); opacity:.65; pointer-events:none;
+}
+.row {
+  display:flex; justify-content:center; align-items:baseline; gap:7px;
+  font:15px/1.55 Georgia,serif; letter-spacing:.015em;
+}
+.row span { font:700 18px/1 var(--signature); letter-spacing:-.065em }
+.stats { margin:6px 0 0; text-align:center; font-size:13px; line-height:1.65; letter-spacing:.03em }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave path:first-child { animation:drift 16s ease-in-out infinite alternate }
+  .wave path:last-child { animation:drift 11s ease-in-out -4s infinite alternate-reverse }
+}
+@keyframes drift {
+  from { transform:translate(-11%, -3px) }
+  to { transform:translate(11%, 4px) }
+}

@@ -1,0 +1,59 @@
+.banner {
+  --shore:var(--paper);
+  --shore-height:clamp(64px,5.2vw,92px);
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:348px;
+  padding:72px var(--gutter) 96px;
+  color:#fff;
+  text-align:center;
+}
+
+.banner::before {
+  --shade-width:47%;
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse var(--shade-width) 135% at 49% 46%, #192840a6, #1b2c4887 46%, #1c31512d 89%),
+    #779cb4 var(--picture, url("/local-preview/sea-1213.webp") right 21% / 128% auto) no-repeat;
+}
+
+.heading {
+  position:relative;
+  width:fit-content;
+  max-width:min(100%,1000px);
+  min-width:0;
+  overflow-wrap:anywhere;
+  text-shadow:0 2px 14px #081b38a8;
+}
+
+.heading h1 {
+  margin:0;
+  font:700 clamp(27px,3.4vw,39px)/1.45 var(--serif);
+  letter-spacing:.035em;
+  text-wrap:balance;
+  transform-origin:center;
+}
+
+.details {
+  margin-top:12px;
+  font-size:15px;
+  line-height:1.6;
+  letter-spacing:.045em;
+  word-spacing:.16em;
+  text-wrap:balance;
+}
+
+:global([data-theme=dark]) .banner::before { filter:brightness(.76) }
+
+@media (max-width:760px) {
+  .banner { --shore-height:59px; min-height:270px; padding-block:68px 86px }
+  .banner::before {
+    --shade-width:82%;
+    background-size:auto,cover;
+    background-position:center,42% 21%;
+  }
+  .details { font-size:14px; word-spacing:normal }
+}

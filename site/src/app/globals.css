@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "./header.css";
+@import "./player.css";
+@import "./scenery.css";
+@import "./feed.css";
+@import "./profile.css";
+@import "./posts/posts.css";
+
+:root {
+  --paper:#fcf9fa; --ink:#2d283f; --muted:#565168; --hint:#716379;
+  --accent:#a53f65; --petal:#db7797; --line:#e4d4de; --panel:#fffafb;
+  --serif:"Songti SC","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+  --digits:Inter,"Segoe UI",Arial,sans-serif;
+  --signature:"Segoe Script","Snell Roundhand","Bradley Hand",cursive;
+  --gutter:clamp(24px,3.7vw,96px);
+  color-scheme:light;
+}
+:root[data-theme=dark] {
+  --paper:#0b1023; --ink:#fbf0f5; --muted:#cecfe1; --hint:#b9b8d0;
+  --accent:#f8aec7; --petal:#e49ab7; --line:#3f405d; --panel:#20243b;
+  color-scheme:dark;
+}
+/* Dialog scroll locking must not change the width of the artwork or the fixed header. */
+html {
+  scroll-behavior:smooth; scroll-padding-top:100px;
+  --rail:#f4f0f6; --thumb:#ab97ae; --thumb-hover:#927189;
+}
+@media (min-width:761px) { html { scrollbar-gutter:stable } }
+html[data-theme=dark] { --rail:#171b32; --thumb:#736d90; --thumb-hover:#a098bd }
+@media (min-width:761px) and (forced-colors:none) {
+  @supports selector(::-webkit-scrollbar) {
+    html::-webkit-scrollbar { width:10px }
+    html::-webkit-scrollbar-track { background:var(--rail) }
+    html::-webkit-scrollbar-thumb {
+      background:var(--thumb); border:2px solid var(--rail); border-radius:10px;
+    }
+    html::-webkit-scrollbar-thumb:hover { background-color:var(--thumb-hover) }
+    html::-webkit-scrollbar-button { display:none }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-width:thin; scrollbar-color:var(--thumb) var(--rail) }
+  }
+}
+body {
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;
+  color:var(--ink); background:var(--paper);
+}
+button,a { cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,input:focus-visible {
+  outline:3px solid var(--accent); outline-offset:3px; box-shadow:0 0 0 3px var(--paper);
+}
+.skip { position:fixed; left:10px; top:-100px; background:var(--paper); padding:8px; z-index:10 }
+.skip:focus { top:10px }
+.wrap { width:min(948px,87%); margin-inline:auto }
+h1,h2,h3 { font-family:var(--serif); font-weight:650; line-height:1.5; text-wrap:pretty }
+.sprig { color:var(--accent) }
+.inner { padding-block:clamp(32px,5svh,56px) 64px }
+.inner h2 { margin:30px 0 20px; font-size:25px }
+.inner section + section { margin-top:54px }
+.detail { max-width:710px }
+.detail p { font-size:17px; line-height:2.05; margin-bottom:1em }
+.detail small { color:var(--hint); display:block; margin-block:32px 18px }
+.detail > a { color:var(--accent); display:inline-flex; align-items:center; min-height:44px }
+a svg { transition:transform .24s }
+@media (hover:hover) {
+  .inner a:hover { color:var(--accent) }
+}
+@media (max-width:760px) {
+  :root { --gutter:clamp(14px,4.1vw,28px) }
+  html { scroll-padding-top:78px }
+  .wrap { width:88.72% }
+  .inner { padding-top:24px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .page-banner::before { animation:sky-in .32s ease-out }
+  .page-banner + :is(div,section,article) { animation:page-in .28s ease-out }
+}
+@keyframes sky-in { from { opacity:.77 } }
+@keyframes page-in { from { opacity:.45; translate:0 5px } }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  *,*::before,*::after { transition:none !important; animation:none !important }
+}
+

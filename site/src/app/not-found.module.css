@@ -1,0 +1,22 @@
+.missing {
+  display:grid;
+  justify-items:center;
+  gap:18px;
+  margin:clamp(48px,8svh,86px) auto;
+}
+
+.missing > svg { color:var(--hint) }
+.missing p { font:650 24px/1.6 var(--serif) }
+.missing a {
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--accent);
+}
+
+.missing a:hover { text-decoration:underline; text-underline-offset:5px }
+
+@media (prefers-reduced-motion:no-preference) {
+  .missing a:is(:hover,:focus-visible) svg { transform:translateX(-4px) }
+}

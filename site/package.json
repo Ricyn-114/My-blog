@@ -1,0 +1,48 @@
+{
+  "name": "ricyn-site",
+  "version": "2.0.0-preview.1",
+  "private": true,
+  "packageManager": "pnpm@10.34.7",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "db:setup": "node scripts/database.mjs",
+    "dev": "pnpm run db:setup && node scripts/preview.mjs && next dev -H 127.0.0.1 -p 3020",
+    "build": "node scripts/preview.mjs && next build",
+    "vercel-build": "node scripts/vercel-build.mjs",
+    "start": "next start -H 127.0.0.1 -p 3020",
+    "lint": "eslint src scripts tests",
+    "check": "tsc --noEmit",
+    "test": "playwright test",
+    "test:studio": "node scripts/studio-check.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "hast-util-to-string": "^3.0.1",
+    "lucide-react": "^0.577.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-sanitize": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "server-only": "0.0.1",
+    "shiki": "^4.8.2",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/hast": "^3.0.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "prisma": "6.19.3",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3"
+  }
+}

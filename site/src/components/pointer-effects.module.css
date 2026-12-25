@@ -1,0 +1,15 @@
+@media (min-width:761px) and (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  .desktop { cursor:url("/pointer-arrow.svg") 2 2, auto }
+  :global([data-theme=dark]) .desktop { cursor:url("/pointer-arrow-light.svg") 2 2, auto }
+  .desktop :is(p,pre,code,blockquote,td,th,h1,h2,h3,h4,h5,h6,li):not(:where(a *,button *)),
+  .desktop :is([contenteditable=true],textarea) { cursor:text }
+  .desktop :is([draggable=true],button:disabled,[aria-disabled=true]) { cursor:auto }
+}
+
+.trail {
+  position:fixed; left:0; top:-1px; z-index:18; opacity:0;
+  width:26px; height:2px; transform-origin:left center;
+  background:linear-gradient(90deg,var(--ink),transparent);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+  pointer-events:none; user-select:none;
+}

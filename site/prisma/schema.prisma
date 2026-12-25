@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("RICYN_DATABASE_URL")
+}
+
+model Author {
+  id           Int      @id
+  passwordHash String
+  examples     Boolean  @default(true)
+  failures     Int      @default(0)
+  retryAt      DateTime?
+}
+
+model Session {
+  digest    String   @id
+  expiresAt DateTime
+}
+
+model Entry {
+  id          String    @id @default(cuid())
+  kind        String
+  draft       String
+  live        String?
+  revision    Int       @default(1)
+  slug        String?
+  firstPosted DateTime?
+  updatedAt   DateTime  @updatedAt
+  links       Permalink[]
+  assets      Asset[]
+
+  @@index([kind, firstPosted])
+}
+
+model Permalink {
+  kind    String
+  slug    String
+  entryId String
+  entry   Entry @relation(fields: [entryId], references: [id])
+
+  @@id([kind, slug])
+}
+
+model Asset {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  bytes     Bytes
+  entries   Entry[]
+}

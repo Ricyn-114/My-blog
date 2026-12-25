@@ -1,0 +1,39 @@
+.dock {
+  --offset:clamp(8px,1.35vw,28px);
+  --bottom:clamp(20px,4vh,44px);
+  position:fixed; z-index:4; right:var(--offset); bottom:var(--bottom);
+  display:flex; flex-direction:column; gap:10px;
+}
+.dock button {
+  display:grid; position:relative; place-items:center; width:38px; height:38px;
+  border-radius:50%; color:var(--accent); background:color-mix(in srgb,var(--panel) 87%,transparent);
+  border:1px solid color-mix(in srgb,var(--petal) 27%,transparent);
+  box-shadow:0 3px 13px #31163418; backdrop-filter:blur(12px);
+  transition:background .2s,transform .2s,color .2s;
+}
+.dock svg { width:18px; height:18px; stroke-width:1.75 }
+.dock button:is(:hover,:focus-visible) { color:var(--panel); background:var(--accent) }
+.ring::after {
+  content:""; position:absolute; inset:-3px; border-radius:50%;
+  background:conic-gradient(var(--petal) var(--progress,0turn),transparent 0);
+  mask:radial-gradient(closest-side,transparent 89%,#000 92%); pointer-events:none;
+}
+@media (max-width:760px) { .dock { display:none } }
+@media (min-width:761px) and (max-width:1199px) {
+  .dock { --offset:8px; gap:8px }
+  .dock button { width:34px; height:34px }
+}
+@media (max-height:460px) { .dock { --bottom:10px; gap:5px } .dock button { width:32px; height:32px } }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .dock button:hover { transform:translateY(-2px) }
+  .dock button:active { transform:scale(.9) }
+}
+.ripple {
+  position:fixed; z-index:20; width:26px; height:26px; border-radius:50%;
+  pointer-events:none; border:1px solid var(--ink);
+  animation:pulse .28s ease-out forwards;
+}
+@keyframes pulse {
+  from { transform:translate(-50%,-50%) scale(.3); opacity:.44 }
+  to { transform:translate(-50%,-50%) scale(1); opacity:0 }
+}

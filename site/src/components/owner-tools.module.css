@@ -1,0 +1,72 @@
+.tools,.edit,.change,.write,.back,.row,.top,.pick,.choose,.menu button,.menu a {display:flex;align-items:center;gap:8px}
+.tools{margin-left:10px;gap:14px;--action:var(--accent)}
+.write,.change,.save,.back,.edit{font-size:14px;border-radius:30px;padding:8px 16px;line-height:1.5;justify-content:center;white-space:nowrap;transition:background-color .18s,box-shadow .18s}
+.write{background:#fff4f7;color:#913351;box-shadow:0 3px 12px #1b152831;font-weight:600}
+:global(.reading) .write,.save,.back{background:var(--accent);color:var(--panel)}
+.write:hover,.save:hover,.back:hover{box-shadow:0 3px 15px #bc507f55}
+.tools .avatar,.portrait{background:var(--panel) center/cover;border:2px solid var(--panel);width:37px;height:37px;border-radius:50%;box-shadow:0 1px 8px #281e4440}
+.tools .avatar:hover{outline:2px solid var(--petal);outline-offset:2px}
+.tools button,.modal button{width:auto;height:auto;border-radius:18px}
+.menu,.modal{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 60px #1b15282e;border-radius:18px;text-align:left;font:14px/1.65 "Microsoft YaHei",sans-serif}
+.menu{inset:66px var(--gutter) auto auto;width:204px;padding:9px;margin:0;position:fixed}
+.menu button,.menu a,.menu small{width:100%;padding:9px 14px;border-radius:10px;justify-content:flex-start}
+.menu small{display:block;overflow-wrap:anywhere;font-size:12px;color:var(--hint)}
+.menu form{border-top:1px solid var(--line);color:var(--accent);margin-top:4px;padding-top:4px}
+.menu :is(button,a):hover,.edit:hover,.top button:hover{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent)}
+.modal{inset:0;margin:auto;width:min(434px,92vw);max-height:88dvh;overscroll-behavior:contain;padding:24px 28px}
+.modal::backdrop{background:#130d2f50;backdrop-filter:blur(5px)}
+.top{justify-content:space-between;margin-bottom:19px}
+.top h2{font-size:22px}
+.top button{padding:7px}
+.modal fieldset{min-width:0}
+.modal label:not(.choose){display:block;margin-top:15px}
+.modal :is(input:not([type=file]),textarea){display:block;width:100%;background:var(--paper);border:1px solid var(--line);padding:10px 12px;border-radius:10px;margin-top:6px;resize:vertical}
+.modal p,.draft small{color:var(--hint);font-size:13px;margin-top:14px}
+.modal p[role=alert]{color:var(--accent)}
+.modal :disabled{opacity:.55;cursor:wait}
+.pick{gap:14px;flex-wrap:wrap}
+.choose{position:relative;cursor:pointer;color:var(--accent)}
+.choose input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.choose:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.portrait{width:68px;height:68px}
+.bg{width:100%;aspect-ratio:2.2;border-radius:12px;background:center/cover}
+.row{justify-content:flex-end;gap:20px;margin-top:22px}
+.row .save{padding:9px 20px;display:inline-flex;border-radius:24px}
+.row .save:hover{background:var(--accent);filter:brightness(1.05)}
+.draft{display:block;border-top:1px solid var(--line);padding:12px 4px;overflow-wrap:anywhere}
+.draft small{display:block;margin-top:3px}
+.draft:hover,.row>a:not(.save):hover{color:var(--accent)}
+.edit{display:inline-flex;gap:6px;margin-top:8px;font-size:13px;color:var(--accent);padding:5px 12px;border:1px solid var(--line)}
+.change{position:absolute;bottom:calc(var(--shore-height) + 12px);right:var(--gutter);border:1px solid #fffb;background:#21163458;backdrop-filter:blur(8px);font-size:13px}
+.change:hover{background:#22133099}
+.back{position:fixed;z-index:6;bottom:24px;left:50%;transform:translateX(-50%);box-shadow:0 5px 24px #21162422}
+.quick{margin:8px 2% 0}
+.modal .row button{display:inline-flex;width:auto;height:auto}
+.modal .top button,.modal .pick button{display:inline-flex;width:auto;height:auto}
+.modal p{letter-spacing:normal;line-height:1.6}
+:global(header.reading) ~ :global(main) .change{visibility:hidden}
+.quick .edit{margin:0}
+:global(.story:has(.illustrated:not(.reverse))) .quick{margin-left:50%}
+:global(.archive) .quick{margin-left:0}
+@media(max-width:1020px){
+  .tools{gap:8px;margin-left:5px}
+  .write span{display:none}
+  .write{padding:10px}
+}
+@media(min-width:761px) and (max-width:900px){
+  :global(header):has(.tools) :global(.main-nav){width:330px;left:44%}
+}
+@media(max-width:760px){
+  .change{right:16px;bottom:86px}
+  .menu{inset:62px 16px auto auto}
+  .modal{padding:22px}
+  .tools .avatar{width:33px;height:33px}
+  .tools{margin-left:0}
+  :global(.story:has(.illustrated:not(.reverse))) .quick{margin-left:0}
+  :global(.profile) .edit{margin:0;padding:6px}
+  :global(header):has(.tools) :global(.player){margin-right:0}
+}
+@media(max-width:460px){
+  :global(.profile):has(.edit) :global(.profile-name){max-width:82px;overflow-wrap:anywhere}
+  :global(.profile):has(.edit){flex-wrap:wrap}
+}
